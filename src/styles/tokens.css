@@ -1,0 +1,78 @@
+/*
+ * Quick Blood BD — Unified Design System tokens.
+ * Colours: Quick Blood BD design system (claude.ai artifact CtQR42ZhgHyEBwbg1rRbCi).
+ * Exposed to Tailwind through @theme, so `bg-brand`, `text-ink-muted`, `shadow-card` etc. work.
+ */
+@theme {
+  /* Brand reds */
+  --color-brand: #b4152b;          /* primary red — CTAs, accents (Figma QBBD v3). */
+  --color-brand-strong: #9a1124;   /* primary-deep — hover/pressed, red text on tint. */
+  --color-brand-soft: #fdecee;     /* tint — washes, selected chips, badges. */
+  --color-blush: #fbe9eb;          /* tint — hero gradient start, avatar ground. */
+
+  /* Neutrals */
+  --color-surface: #ffffff;        /* bg — page ground */
+  --color-raised: #ffffff;         /* surface — cards */
+  --color-subtle: #f3f4f6;
+  --color-paper: #f5f7f8;          /* light section ground */
+  --color-warm: #f7f4ef;           /* task card surface */
+  --color-mist: #e9eef1;           /* promise cards */         /* input fills, progress track */
+  --color-line: #e3e8ec;           /* line — hairlines */
+  --color-placeholder: #8e94a0;    /* faint — placeholders and disabled only */
+  --color-ink-muted: #56606a;      /* muted — body and secondary text */
+  --color-ink: #17202a;
+  --color-ink-2: #2e3a46;          /* secondary strong text (Figma color/ink-2) */
+  --color-ink-4: #6b7682;          /* outline button border (Figma color/ink-4) */
+  --color-forest: #0e5b3a;         /* green — active nav, eligible badges */
+  --color-forest-soft: #e5f1ea;    /* green tint — eligible badge, avatar ground */
+
+  /* Status */
+  --color-success: #16a34a;
+  --color-success-soft: #e8f5ec;
+  --color-pending: #92400e;
+  --color-pending-soft: #fdf1e3;
+  --color-pending-ink: #5b3200;
+  --color-pending-line: #f59e0b; /* warning */
+  --color-info: #1d4ed8;
+
+  /* Dark bands (stats, campaign, footer) */
+  --color-night-raised: #24212a;
+  --color-night-tint: #2e1a20;
+  --color-night-line: #3a3640;
+  --color-night-muted: #c9c6cf;
+  --color-night-accent: #fb7185; /* pink */
+
+  /* Map */
+  --color-map-base: #e5a8ae;
+  --color-map-edge: #d98f97;
+  --color-map-label: #8a4a50;
+
+  /* Type */
+  --font-display: var(--font-urbanist), var(--font-bangla), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-bangla), system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-tile: 14px;
+  --radius-lg: 20px;
+  --radius-panel: 24px;
+  --radius-xl: 32px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 3px rgba(16, 24, 40, 0.04), 0 8px 24px -12px rgba(16, 24, 40, 0.12);
+  --shadow-card-hover: 0 1px 3px rgba(16, 24, 40, 0.05), 0 18px 40px -20px rgba(225, 29, 72, 0.18);
+  --shadow-raised: 0 2px 6px rgba(16, 24, 40, 0.06), 0 28px 56px -24px rgba(225, 29, 72, 0.28);
+  --shadow-cta: 0 10px 36px -10px rgba(225, 29, 72, 0.5);
+
+  /* Breakpoints: 640 phone → tablet, 1000 header collapses to a menu button below this */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px; /* in px so it sorts before lg (default 48rem sorted after 1000px) */
+  --breakpoint-lg: 1000px;
+  --breakpoint-xl: 1280px;
+
+  /* Layout */
+  --container-site: 1440px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

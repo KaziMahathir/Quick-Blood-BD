@@ -1,0 +1,108 @@
+/*
+ * Type scale from the prototype. Each utility steps up at the 640 px (tablet) and
+ * 1000 px (desktop) breakpoints, matching app.css (mobile) and web.css (tablet/desktop).
+ */
+
+/* Page hero: 34 → 46 → 60 */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  font-size: 34px;
+  line-height: 38px;
+  @media (width >= 640px) {
+    font-size: 46px;
+    line-height: 50px;
+  }
+  @media (width >= 1000px) {
+    font-size: 60px;
+    line-height: 64px;
+  }
+}
+
+/* Section / page title: 24 → 32 → 40 */
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-size: 24px;
+  line-height: 30px;
+  @media (width >= 640px) {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  @media (width >= 1000px) {
+    font-size: 40px;
+    line-height: 46px;
+  }
+}
+
+/* Panel title: 18 → 22 */
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+  @media (width >= 640px) {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+/* Card title */
+@utility type-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+@utility type-lead {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--color-ink-muted);
+  @media (width >= 640px) {
+    font-size: 20px;
+    line-height: 32px;
+  }
+}
+
+@utility type-small {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+@utility type-cap {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+@utility type-label {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+@utility type-eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-strong);
+}
+
+/* Big red blood-group letters */
+@utility type-group {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  color: var(--color-brand);
+}
