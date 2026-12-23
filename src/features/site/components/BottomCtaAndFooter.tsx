@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { AlertTriangle, ArrowRight, Clock, Droplet, FlaskConical } from 'lucide-react';
 import type { UrgentRequest } from '../types/blood';
 import { HOMEPAGE_COPY, type Language } from '../data/copy';
-import { BloodDropBrand } from './BloodDropMark';
+import { BrandLogo } from './BrandLogo';
 
 interface BottomCtaAndFooterProps {
   language: Language;
@@ -175,10 +175,9 @@ export function BottomCtaAndFooter({
             <div className="max-w-[260px] shrink-0">
               <Link
                 href="/#top"
-                className="font-display inline-flex items-center gap-2.5 text-[21px] font-semibold tracking-[-0.02em] text-slate-950 transition-opacity duration-150 hover:opacity-80"
+                className="block w-fit hover:opacity-80"
               >
-                <BloodDropBrand className="h-[23px] w-[18px]" />
-                <span className="whitespace-nowrap">QuickBlood BD</span>
+                <BrandLogo placement="footer" />
               </Link>
               <p className="mt-3.5 text-[13.5px] leading-[1.6] text-slate-600">{foot.tagline}</p>
               <div className="mt-5 flex items-center gap-2.5">
