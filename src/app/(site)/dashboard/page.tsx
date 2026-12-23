@@ -21,12 +21,12 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <Container className="flex flex-wrap items-center justify-between gap-4 pt-6 pb-5 sm:pt-12 sm:pb-6">
+      <Container className="flex flex-wrap items-center justify-between gap-4 page-start pb-6 sm:pb-8">
         <div className="flex items-center gap-4">
           <Avatar text={initialsOf(donor.name)} size="lg" />
           <div className="flex flex-col">
             <span className="type-cap">Hi {user.firstName}</span>
-            <h1 className="type-h2">Your donor profile</h1>
+            <h1 className="page-title">Your donor profile</h1>
           </div>
         </div>
         <span className="type-group !text-[56px] !leading-[60px]" aria-label={`Blood group ${donor.bloodGroup}`}>

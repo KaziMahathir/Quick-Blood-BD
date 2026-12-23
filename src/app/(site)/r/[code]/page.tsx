@@ -12,7 +12,7 @@ import { bagsLabel } from "@/features/blood-requests/lib/request-display";
 import { AcceptedView, DeclinedView, WaitingView } from "@/features/blood-requests/components/direct/DirectAskViews";
 import { getRequestByCode } from "@/features/blood-requests/services/blood-request.service";
 import { getDirectAskView } from "@/features/blood-requests/services/donor-ask.service";
-import { directionsUrl } from "@/features/blood-banks/services/blood-bank.service";
+import { directionsUrl } from "@/features/blood-banks/lib/directions-url";
 import { compatibleDonorGroups } from "@/lib/blood/compatibility";
 import { formatDayDate, formatTime } from "@/lib/format/date";
 import { getCurrentUser } from "@/server/auth/session";
@@ -48,7 +48,7 @@ export default async function RequestPage({ params }: Props) {
       const State = view.accepted.length > 0 ? AcceptedView : view.waiting.length > 0 ? WaitingView : DeclinedView;
       return (
         <div className="bg-paper">
-          <Container className="grid items-start gap-6 pt-6 pb-16 sm:pt-12 lg:grid-cols-[minmax(0,864fr)_minmax(0,432fr)] lg:pb-[120px]">
+          <Container className="grid items-start gap-6 page-start pb-16 lg:grid-cols-[minmax(0,864fr)_minmax(0,432fr)] lg:pb-[120px]">
             <State view={view} />
           </Container>
         </div>
@@ -64,7 +64,7 @@ export default async function RequestPage({ params }: Props) {
   return (
     <>
       <section className="bg-[linear-gradient(180deg,var(--color-blush)_0%,var(--color-surface)_100%)]">
-        <Container className="grid items-center gap-6 pt-6 pb-6 sm:pt-12 lg:grid-cols-2 lg:gap-8">
+        <Container className="grid items-center gap-6 page-start pb-6 sm:pb-8 lg:grid-cols-2 lg:gap-8">
           <div className="flex flex-col gap-3">
             <span className="self-start">{statusChip(request.status, request.alertedCount)}</span>
             <div className="flex items-center gap-5">
@@ -72,7 +72,7 @@ export default async function RequestPage({ params }: Props) {
                 {request.bloodGroup}
               </span>
               <div className="flex flex-col">
-                <h1 className="type-h2">
+                <h1 className="page-title">
                   {bagsLabel(request.units)} {isOpen ? "needed" : request.status === "fulfilled" ? "found" : "· closed"}
                 </h1>
                 <span className="text-ink-muted">
