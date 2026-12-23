@@ -150,7 +150,7 @@ export function Navbar({
               className={
                 signedInDonor
                   ? 'inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A61B23]'
-                  : 'liquid-glass-btn px-2 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-slate-900 rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A61B23]'
+                  : 'liquid-glass-btn px-2 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-slate-900 rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A61B23]'
               }
             >
               {signedInDonor ? (

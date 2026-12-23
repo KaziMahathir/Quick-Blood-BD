@@ -62,7 +62,7 @@ export function CoverageMapSection({ language }: CoverageMapSectionProps) {
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => setSelectedPhaseId(phase.id)}
-                    className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A61B23] ${
+                    className={`w-full text-left p-4 rounded-lg border transition-all cursor-pointer flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A61B23] ${
                       isSelected
                         ? 'bg-[#FBF8F8] border-[#E8C5C8] shadow-xs'
                         : 'bg-white border-transparent hover:bg-slate-50 hover:border-slate-200'

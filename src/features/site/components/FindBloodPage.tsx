@@ -273,7 +273,7 @@ export function FindBloodPage({
                   </div>
 
                   <div>
-                    <a href={"/donors/" + encodeURIComponent(donor.id)} className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#11141C] text-white text-xs font-semibold"><Phone className="size-4" /> Contact donor</a>
+                    <a href={"/donors/" + encodeURIComponent(donor.id)} className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#11141C] text-white text-xs font-semibold"><Phone className="size-4" /> Contact donor</a>
                   </div>
                 </article>
               );

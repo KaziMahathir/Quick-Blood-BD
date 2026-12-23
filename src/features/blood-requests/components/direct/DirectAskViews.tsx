@@ -183,14 +183,14 @@ function ContactCard({ accepted, request }: { accepted: AcceptedDonor; request: 
             <p className="text-sm leading-5 text-ink-muted">Only you can see this. It’s hidden again when the request closes.</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
-            <a href={`tel:${phone}`} className="inline-flex h-14 items-center justify-center rounded-sm bg-brand px-6 text-base leading-6 font-semibold text-white hover:bg-brand-strong">
+            <a href={`tel:${phone}`} className="inline-flex h-14 items-center justify-center rounded-lg bg-brand px-6 text-base leading-6 font-semibold text-white hover:bg-brand-strong">
               Call {name}
             </a>
             <a
               href={whatsappUrl(phone)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center rounded-sm border border-ink-4 bg-white px-6 text-base leading-6 font-semibold text-ink hover:border-ink"
+              className="inline-flex h-14 items-center justify-center rounded-lg border border-ink-4 bg-white px-6 text-base leading-6 font-semibold text-ink hover:border-ink"
             >
               WhatsApp
             </a>
@@ -198,7 +198,7 @@ function ContactCard({ accepted, request }: { accepted: AcceptedDonor; request: 
               href={whatsappUrl(phone, `${request.hospital}: ${mapUrl}`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center rounded-sm border border-ink-4 bg-white px-6 text-base leading-6 font-semibold whitespace-nowrap text-ink hover:border-ink"
+              className="inline-flex h-14 items-center justify-center rounded-lg border border-ink-4 bg-white px-6 text-base leading-6 font-semibold whitespace-nowrap text-ink hover:border-ink"
             >
               Share hospital location
             </a>
@@ -281,7 +281,7 @@ export function AcceptedView({ view }: { view: DirectAskView }) {
                 (view.alternatives[0] ? (
                   <AskMoreButton code={request.code} donorIds={[view.alternatives[0].id]} label="Ask another donor" />
                 ) : (
-                  <Link href={searchHref} className="inline-flex h-12 items-center justify-center rounded-sm border border-ink-4 bg-white px-6 font-semibold text-ink hover:border-ink">
+                  <Link href={searchHref} className="inline-flex h-12 items-center justify-center rounded-lg border border-ink-4 bg-white px-6 font-semibold text-ink hover:border-ink">
                     Ask another donor
                   </Link>
                 ))}
@@ -371,7 +371,7 @@ export function DeclinedView({ view }: { view: DirectAskView }) {
             <AskMoreButton code={request.code} donorIds={next.map((d) => d.id)} label={`Ask ${next.length} donors at once`} tone="red" arrow />
             <Link
               href={`${routes.request}?${new URLSearchParams({ group: request.bloodGroup, district: request.district, hospital: request.hospital })}`}
-              className="inline-flex h-12 items-center justify-center rounded-sm border border-ink-4 bg-white px-6 font-semibold text-ink hover:border-ink"
+              className="inline-flex h-12 items-center justify-center rounded-lg border border-ink-4 bg-white px-6 font-semibold text-ink hover:border-ink"
             >
               Alert all {view.alertableCount} compatible donors
             </Link>

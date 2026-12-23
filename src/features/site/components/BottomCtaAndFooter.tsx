@@ -67,7 +67,7 @@ export function BottomCtaAndFooter({
                 <button
                   type="button"
                   onClick={onBecomeDonor}
-                  className="min-h-[46px] shrink-0 whitespace-nowrap rounded-[10px] bg-[#A61B23] px-7 py-3 text-[14.5px] font-semibold text-white shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#8A141B] active:translate-y-0 cursor-pointer"
+                  className="min-h-[46px] shrink-0 whitespace-nowrap rounded-lg bg-[#A61B23] px-7 py-3 text-[14.5px] font-semibold text-white shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#8A141B] active:translate-y-0 cursor-pointer"
                 >
                   Register as a Donor
                 </button>
@@ -167,7 +167,7 @@ export function BottomCtaAndFooter({
                 <a
                   href="#instagram"
                   aria-label="QuickBlood BD on Instagram"
-                  className="w-11 h-11 rounded-xl bg-white/80 border border-slate-200 hover:border-[#A61B23] hover:text-[#A61B23] text-slate-700 flex items-center justify-center transition-colors shadow-2xs"
+                  className="w-11 h-11 rounded-lg bg-white/80 border border-slate-200 hover:border-[#A61B23] hover:text-[#A61B23] text-slate-700 flex items-center justify-center transition-colors shadow-2xs"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
                     <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.45a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8Z" />
@@ -176,7 +176,7 @@ export function BottomCtaAndFooter({
                 <a
                   href="#facebook"
                   aria-label="QuickBlood BD on Facebook"
-                  className="w-11 h-11 rounded-xl bg-white/80 border border-slate-200 hover:border-[#A61B23] hover:text-[#A61B23] text-slate-700 flex items-center justify-center transition-colors shadow-2xs"
+                  className="w-11 h-11 rounded-lg bg-white/80 border border-slate-200 hover:border-[#A61B23] hover:text-[#A61B23] text-slate-700 flex items-center justify-center transition-colors shadow-2xs"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
                     <path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56H16.8V4.14c-.3-.04-1.32-.14-2.51-.14-2.48 0-4.18 1.51-4.18 4.3v2.3H7.3v3.2h2.81V22h3.39Z" />
@@ -185,7 +185,7 @@ export function BottomCtaAndFooter({
                 <a
                   href="#linkedin"
                   aria-label="QuickBlood BD on LinkedIn"
-                  className="w-11 h-11 rounded-xl bg-white/80 border border-slate-200 hover:border-[#A61B23] hover:text-[#A61B23] text-slate-700 flex items-center justify-center transition-colors shadow-2xs"
+                  className="w-11 h-11 rounded-lg bg-white/80 border border-slate-200 hover:border-[#A61B23] hover:text-[#A61B23] text-slate-700 flex items-center justify-center transition-colors shadow-2xs"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
                     <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.96 1.96 0 1 0 5.25 7.42 1.96 1.96 0 0 0 5.25 3.5ZM20.44 13.02c0-3.11-1.66-4.56-3.88-4.56-1.79 0-2.59.98-3.04 1.67V8.5H10.15c.04.96 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47V19.5h3.37l-.27-6.48Z" />

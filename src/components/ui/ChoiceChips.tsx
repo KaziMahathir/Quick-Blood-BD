@@ -27,9 +27,11 @@ export function ChoiceChips<T extends string>({ options, value, onChange, label,
             onClick={() => onChange(option)}
             className={cn(
               chipBase,
-              "h-10 px-4 text-sm",
+              "h-10 px-4 text-xs sm:text-sm rounded-lg border transition-colors",
               direction === "column" && "justify-start",
-              active ? "bg-brand-soft text-brand-strong" : "bg-subtle text-ink hover:bg-line",
+              active
+                ? "bg-[#0F172A] border-[#0F172A] text-white"
+                : "bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50",
             )}
           >
             {option}

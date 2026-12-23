@@ -90,7 +90,7 @@ export function DonorRegistrationForm({ donorCount, donations, activeRequestsCou
                 <input type="hidden" name="available" value={String(available)} />
                 <button
                   type="submit" disabled={pending}
-                  className="w-full py-3 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white text-sm font-semibold transition-colors cursor-pointer shadow-sm"
+                  className="w-full py-3 rounded-lg bg-[#E11D48] hover:bg-[#BE123C] text-white text-sm font-semibold transition-colors cursor-pointer shadow-sm"
                 >
                   Register as a Donor
                 </button>

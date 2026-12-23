@@ -25,10 +25,10 @@ export function BloodGroupPicker({ value, onChange, label, name }: BloodGroupPic
             aria-pressed={selected}
             onClick={() => onChange(group)}
             className={cn(
-              "relative h-[52px] rounded-[14px] font-display text-lg leading-6 font-extrabold transition-colors",
+              "relative h-12 rounded-lg font-display text-base leading-6 font-bold transition-all cursor-pointer",
               selected
-                ? "border-2 border-brand-strong bg-brand-soft text-brand-strong"
-                : "border border-line bg-raised text-ink hover:border-ink",
+                ? "bg-[#E11D48] text-white shadow-md shadow-[#E11D48]/25 border border-[#E11D48]"
+                : "border border-[#F5D6DC] bg-[#FDF2F4] text-[#B91130] hover:bg-[#FCE7EB]",
             )}
           >
             {group}

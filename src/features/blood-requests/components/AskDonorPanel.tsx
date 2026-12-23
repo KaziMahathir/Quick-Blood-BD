@@ -84,7 +84,7 @@ export function AskDonorPanel({ donorId, firstName, bloodGroup, hospital, distri
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-sm bg-brand px-6 text-base leading-6 font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
+        className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 text-base leading-6 font-semibold text-white transition-colors hover:bg-brand-strong disabled:opacity-60"
       >
         {pending ? "Sending…" : `Ask ${firstName} to donate`}
         {/* eslint-disable-next-line @next/next/no-img-element */}
