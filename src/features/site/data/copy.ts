@@ -392,8 +392,7 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
       viewAll: 'View all',
     },
     footer: {
-      tagline:
-        'QuickBlood BD — Connecting voluntary blood donors with families across Bangladesh. 100% free, always.',
+      tagline: 'Connecting donors, saving lives.',
       columns: {
         findBlood: 'Find Blood',
         donate: 'Donate',
