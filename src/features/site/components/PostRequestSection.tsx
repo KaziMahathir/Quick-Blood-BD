@@ -119,7 +119,7 @@ export function PostRequestSection({
                         setPending(false);
                       }}
                       aria-pressed={selected}
-                      className={`relative py-2.5 px-3 rounded-xl border text-sm font-semibold transition-colors cursor-pointer ${
+                      className={`relative py-2.5 px-3 rounded-lg border text-sm font-semibold transition-colors cursor-pointer ${
                         selected
                           ? 'bg-[#FDF2F4] border-[#B91130] text-[#B91130]'
                           : 'bg-white border-slate-200 text-slate-900 hover:border-slate-300'
@@ -201,7 +201,7 @@ export function PostRequestSection({
                       type="button"
                       onClick={() => setNeededById(pill.id)}
                       aria-pressed={active}
-                      className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#FDF2F4] text-[#B91130]'
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'
@@ -276,7 +276,7 @@ export function PostRequestSection({
 
             <button
               type="submit" disabled={pending}
-              className="w-full py-3.5 rounded-full bg-[#B91130] hover:bg-[#9E0E29] text-white text-sm font-semibold transition-colors cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B91130]"
+              className="w-full py-3.5 rounded-lg bg-[#B91130] hover:bg-[#9E0E29] text-white text-sm font-semibold transition-colors cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B91130]"
             >
               {isBn ? 'অনুরোধ পাঠান' : 'Request'}
             </button>
@@ -302,7 +302,7 @@ export function PostRequestSection({
                   {bloodGroup}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-slate-950 truncate">
+                  <p className="text-sm font-bold text-slate-950 whitespace-normal [overflow-wrap:anywhere]">
                     {bags} {bags === 1 ? (isBn ? 'ব্যাগ' : 'bag') : isBn ? 'ব্যাগ' : 'bags'} ·{' '}
                     {hospital.trim() || 'Dhaka Medical College Hospital'}
                   </p>
@@ -319,7 +319,7 @@ export function PostRequestSection({
               <button
                 type="button"
                 onClick={onOpenDonorModal}
-                className="w-full py-3 rounded-full bg-[#B91130] hover:bg-[#9E0E29] text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B91130]"
+                className="w-full py-3 rounded-lg bg-[#B91130] hover:bg-[#9E0E29] text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B91130]"
               >
                 {isBn ? 'আমি রক্ত দিতে পারব' : 'I can donate'}
               </button>

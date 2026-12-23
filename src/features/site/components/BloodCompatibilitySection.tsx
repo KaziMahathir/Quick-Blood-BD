@@ -50,7 +50,7 @@ export function BloodCompatibilitySection({
                     type="button"
                     onClick={() => setSelected(group)}
                     aria-pressed={active}
-                    className={`py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    className={`py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                       active
                         ? 'bg-[#E11D48] text-white shadow-md shadow-[#E11D48]/25'
                         : 'bg-[#FDF2F4] text-[#B91130] hover:bg-[#FCE7EB]'

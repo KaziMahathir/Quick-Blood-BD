@@ -149,7 +149,7 @@ export default async function DonorPage({ params, searchParams }: Props) {
                 {nextDate ? `${firstName} can give again from ${formatDate(nextDate)}.` : `${firstName} has switched availability off.`} Other donors near you can
                 give today.
               </p>
-              <Link href={back.href} className="inline-flex h-12 items-center justify-center rounded-sm bg-ink px-6 font-semibold text-white hover:bg-black">
+              <Link href={back.href} className="inline-flex h-12 items-center justify-center rounded-lg bg-ink px-6 font-semibold text-white hover:bg-black">
                 See donors who can give today
               </Link>
             </section>

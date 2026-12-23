@@ -13,18 +13,17 @@ interface StyleProps {
 }
 
 const base =
-  "items-center justify-center gap-2 border font-semibold whitespace-nowrap transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-lg items-center justify-center gap-2 border font-semibold whitespace-nowrap transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "rounded-full border-transparent bg-brand-strong text-white shadow-cta hover:bg-ink",
-  hero: "rounded-full border-transparent bg-brand text-white font-bold text-lg shadow-cta hover:bg-brand-strong",
-  secondary: "rounded-full bg-raised text-ink border-line hover:border-ink",
-  ghost: "rounded-full border-transparent bg-transparent text-brand-strong hover:bg-brand-soft",
-  night: "rounded-full border-transparent bg-night-accent text-ink hover:bg-white",
-  "night-outline": "rounded-full bg-transparent text-white border-white/50 hover:border-white",
-  /* QBBD v3 buttons: 8px radius, 48px tall. */
-  ink: "rounded-sm border-transparent bg-ink text-white hover:bg-black",
-  line: "rounded-sm bg-white text-ink border-ink-4 hover:border-ink",
+  primary: "border-transparent bg-[#A61B23] text-white shadow-sm hover:bg-[#8A141B]",
+  hero: "border-transparent bg-[#A61B23] text-white font-bold text-base shadow-md hover:bg-[#8A141B]",
+  secondary: "bg-white text-slate-900 border-slate-200 hover:border-slate-400 hover:bg-slate-50",
+  ghost: "border-transparent bg-transparent text-[#A61B23] hover:bg-[#FDF2F4]",
+  night: "border-transparent bg-white text-slate-950 hover:bg-slate-100",
+  "night-outline": "bg-transparent text-white border-white/40 hover:border-white",
+  ink: "border-transparent bg-[#0F172A] text-white hover:bg-[#1E293B]",
+  line: "bg-white text-slate-900 border-slate-300 hover:border-slate-500",
 };
 
 const sizes: Record<ButtonSize, string> = {

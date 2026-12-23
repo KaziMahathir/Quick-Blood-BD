@@ -201,7 +201,7 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={isSignedIn ? () => onOpenRequestModal() : onOpenDonorModal}
-                  className="liquid-glass-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-semibold text-slate-900 rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+                  className="liquid-glass-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[15px] font-semibold text-slate-900 rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
                 >
                   {isSignedIn ? (
                     <>
@@ -425,7 +425,7 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={() => setHasSearched(false)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-950 px-2.5 py-1.5 rounded-md hover:bg-slate-200/70 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-950 px-2.5 py-1.5 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                   <span>{t.closeResults}</span>

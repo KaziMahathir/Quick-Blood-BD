@@ -88,7 +88,7 @@ export function BloodBanksPage({
                     type="button"
                     onClick={() => setBankType(item.id)}
                     aria-pressed={active}
-                    className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`flex-1 sm:flex-none px-4 py-2.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       active
                         ? 'bg-[#0F172A] border-[#0F172A] text-white'
                         : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
@@ -164,7 +164,7 @@ export function BloodBanksPage({
                       <div className="grid grid-cols-2 gap-2.5 pt-1">
                         <a
                           aria-disabled={!bank.phone} href={bank.phone ? 'tel:' + bank.phone : undefined}
-                          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold transition-colors"
+                          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold transition-colors"
                         >
                           <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{bank.phone ? 'Call' : 'No number listed'}</span>
@@ -173,7 +173,7 @@ export function BloodBanksPage({
                           href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-800 text-xs font-semibold transition-colors"
+                          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-slate-200 hover:border-slate-300 text-slate-800 text-xs font-semibold transition-colors"
                         >
                           <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Directions</span>
