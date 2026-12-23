@@ -116,6 +116,10 @@ export function SiteView({currentPage, district="Dhaka", locale, donors=[], urge
               language={language}
               onSelectStory={(story) => setStory(story)}
             />
+            <BloodStatsSection
+              language={language}
+              onRegisterBloodGroup={() => router.push('/donate')}
+            />
           </div>
         ) : currentPage === 'about' ? (
           <div className="min-h-[75vh] bg-white">
@@ -140,10 +144,6 @@ export function SiteView({currentPage, district="Dhaka", locale, donors=[], urge
               onReportScam={() => router.push('/help')}
             />
             <ValuePropSection language={language} />
-            <BloodStatsSection
-              language={language}
-              onRegisterBloodGroup={() => router.push('/donate')}
-            />
             <BloodCompatibilitySection
               onFindDonors={(group) => {
                 router.push('/find?group=' + encodeURIComponent(group));
