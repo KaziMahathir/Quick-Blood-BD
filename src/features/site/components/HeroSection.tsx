@@ -1,4 +1,5 @@
 ﻿const heroMapImage = '/images/hero_bd_map.png';
+import Link from 'next/link';
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -185,19 +186,19 @@ export function HeroSection({
 
               {/* Hero CTAs */}
               <div className="mt-7 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onChangeSearchTab('find');
-                    setHasSearched(true);
-                    document.getElementById('find-donors')?.scrollIntoView({ behavior: 'smooth' });
-                    document.getElementById('hero-blood-group')?.focus({ preventScroll: true });
+                <Link
+                  href={{
+                    pathname: '/find',
+                    query: {
+                      ...(searchBloodGroup !== 'All' && { group: searchBloodGroup }),
+                      ...(searchArea !== 'All Dhaka' && { area: searchArea }),
+                    },
                   }}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[15px] font-semibold text-white bg-[#A61B23] hover:bg-[#8A141B] rounded-lg shadow-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A61B23] focus-visible:ring-offset-2"
                 >
                   <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t.primaryCta}</span>
-                </button>
+                </Link>
                 <button
                   type="button"
                   onClick={isSignedIn ? () => onOpenRequestModal() : onOpenDonorModal}
