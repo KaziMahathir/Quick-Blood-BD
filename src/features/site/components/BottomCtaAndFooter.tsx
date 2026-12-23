@@ -38,6 +38,24 @@ export function BottomCtaAndFooter({
   const cta = HOMEPAGE_COPY[language].bottomCta;
   const foot = HOMEPAGE_COPY[language].footer;
 
+  const policyLinks = (
+    <>
+      <Link
+        href="/#safety"
+        className="text-left sm:whitespace-nowrap hover:text-[#A61B23] transition-colors"
+      >
+        {foot.links.privacyControl}
+      </Link>
+      <button
+        type="button"
+        onClick={onOpenReportModal}
+        className="text-left sm:whitespace-nowrap hover:text-[#A61B23] transition-colors cursor-pointer"
+      >
+        {foot.links.zeroBrokerPolicy}
+      </button>
+    </>
+  );
+
   return (
     <>
       {/* Full-Width Pure White CTA Section with Bottom-Docked Rose-Blush Card */}
@@ -302,6 +320,14 @@ export function BottomCtaAndFooter({
                   </li>
                 </ul>
               </div>
+              <div className="sm:hidden">
+                <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#A61B23]">
+                  {language === 'bn' ? 'নীতিমালা' : 'Policies'}
+                </h3>
+                <div className="mt-3.5 flex flex-col items-start gap-2.5 text-[13.5px] font-medium leading-[1.45] text-slate-950">
+                  {policyLinks}
+                </div>
+              </div>
             </nav>
           </div>
 
@@ -346,21 +372,7 @@ export function BottomCtaAndFooter({
           <div className="mx-auto flex w-full max-w-[1200px] flex-col items-start justify-between gap-3 px-6 py-4 text-[12.5px] font-medium text-slate-800 sm:flex-row sm:items-center sm:px-10 lg:px-12">
             <p>{foot.copyright}</p>
 
-            <div className="flex flex-wrap items-center gap-6 sm:gap-7">
-              <Link
-                href="/#safety"
-                className="whitespace-nowrap hover:text-[#A61B23] transition-colors"
-              >
-                {foot.links.privacyControl}
-              </Link>
-              <button
-                type="button"
-                onClick={onOpenReportModal}
-                className="whitespace-nowrap hover:text-[#A61B23] transition-colors cursor-pointer"
-              >
-                {foot.links.zeroBrokerPolicy}
-              </button>
-            </div>
+            <div className="hidden flex-wrap items-center gap-7 sm:flex">{policyLinks}</div>
           </div>
         </div>
       </footer>
