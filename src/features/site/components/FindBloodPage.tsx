@@ -1,3 +1,4 @@
+import { useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
@@ -52,7 +53,11 @@ export function FindBloodPage({
   onOpenRequestPage,
 }: FindBloodPageProps) {
   const [bloodGroup, setBloodGroup] = useState<BloodGroup | 'All'>(initialBloodGroup);
-  const [area, setArea] = useState<string>(initialArea);
+  const requestedArea = useSearchParams().get('area');
+  const [area, setArea] = useState(() =>
+    requestedArea && (DHAKA_AREAS.includes(requestedArea) || donors.some(d => d.area === requestedArea))
+      ? requestedArea : initialArea
+  );
   const [availableOnly, setAvailableOnly] = useState<boolean>(true);
 
 
