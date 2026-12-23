@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri, Inter, Urbanist } from "next/font/google";
+import { Hind_Siliguri, Poppins } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { getLocale } from "@/i18n/server";
 import "./globals.css";
 
-const urbanist = Urbanist({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-urbanist", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-poppins", display: "swap" });
 const bangla = Hind_Siliguri({ subsets: ["bengali"], weight: ["400", "500", "600", "700"], variable: "--font-bangla", display: "swap" });
 
 export const metadata: Metadata = {
@@ -24,8 +23,8 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   return (
-    <html lang={locale} className={`${urbanist.variable} ${inter.variable} ${bangla.variable}`}>
-      <body>{children}</body>
+    <html lang={locale} className={`${poppins.variable} ${bangla.variable}`}>
+      <body className="bg-white text-slate-900 antialiased selection:bg-[#A61B23]/15 selection:text-[#7F1D1D]">{children}</body>
     </html>
   );
 }

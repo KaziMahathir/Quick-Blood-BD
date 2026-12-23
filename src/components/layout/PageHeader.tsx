@@ -16,7 +16,7 @@ interface PageHeaderProps {
 /** Page title block: optional back link, eyebrow, H1, muted description. */
 export function PageHeader({ back, eyebrow, title, description, action, className }: PageHeaderProps) {
   return (
-    <Container className={cn("pt-6 pb-5 sm:pt-12 sm:pb-6", className)}>
+    <Container className={cn("page-start pb-6 sm:pb-8", className)}>
       {back && (
         <Link href={back.href} className="type-small text-ink-muted hover:text-ink">
           ← {back.label}
@@ -25,8 +25,8 @@ export function PageHeader({ back, eyebrow, title, description, action, classNam
       <div className={cn("flex flex-wrap items-end justify-between gap-4", back && "mt-3")}>
         <div className="min-w-0">
           {eyebrow && <p className="type-eyebrow mb-2">{eyebrow}</p>}
-          <h1 className="type-h2">{title}</h1>
-          {description && <div className="mt-1.5 max-w-[720px] text-ink-muted">{description}</div>}
+          <h1 className="page-title">{title}</h1>
+          {description && <div className="page-intro">{description}</div>}
         </div>
         {action}
       </div>

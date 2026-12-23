@@ -79,7 +79,7 @@ export default async function DonorPage({ params, searchParams }: Props) {
 
   return (
     <div className="bg-paper">
-      <Container className="pt-6 sm:pt-8">
+      <Container className="page-start">
         <Link href={back.href} className="inline-flex items-center gap-2 text-sm leading-5 font-medium text-ink-2 hover:text-ink">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/ui/arrow-left.svg" alt="" width={20} height={20} />
@@ -95,7 +95,7 @@ export default async function DonorPage({ params, searchParams }: Props) {
               </span>
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="font-display text-[32px] leading-10 font-semibold tracking-[-0.5px] text-ink sm:text-[44px] sm:leading-[52px]">{donor.name}</h1>
+                  <h1 className="page-title">{donor.name}</h1>
                   <GroupBadge group={donor.bloodGroup} />
                 </div>
                 <p className="text-base leading-6 text-ink-muted">

@@ -4,7 +4,7 @@ import { Badge, displayGroup, GroupBadge } from "@/components/ui/Badge";
 import { FraudTip } from "@/components/ui/FraudTip";
 import { ProgressSteps } from "@/components/ui/ProgressSteps";
 import { routes, siteConfig } from "@/config/site";
-import { directionsUrl } from "@/features/blood-banks/services/blood-bank.service";
+import { directionsUrl } from "@/features/blood-banks/lib/directions-url";
 import type { Donor } from "@/features/donors/types";
 import { formatTime } from "@/lib/format/date";
 import { confirmedCount } from "../../lib/request-display";
@@ -15,7 +15,7 @@ import { AskMoreButton, CancelRequestLink, DevReplySimulator, MarkReceivedButton
 const firstNameOf = (name: string) => name.split(" ")[0] ?? name;
 const shortHospital = (name: string) => name.replace(/\s+Hospital$/i, "");
 const eyebrow = "text-xs leading-4 font-semibold tracking-[1px] uppercase";
-const h2 = "font-display text-[32px] leading-10 font-semibold tracking-[-0.5px] text-ink sm:text-[44px] sm:leading-[52px]";
+const h2 = "page-title";
 const card = "flex flex-col gap-4 rounded-md border border-line bg-white p-6";
 
 /** "01700000418" → "01700-000 418". */
