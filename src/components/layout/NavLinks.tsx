@@ -5,11 +5,10 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { isActive, type NavLink } from "./nav-links";
 
-/** Desktop navigation (≥1000 px). Active link is green with a short bar under it. */
 export function NavLinks({ links }: { links: NavLink[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-6 xl:gap-10 lg:flex">
+    <nav aria-label="Main" className="hidden md:flex md:justify-self-center items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600">
       {links.map((link) => {
         const active = isActive(pathname, link);
         return (
@@ -18,12 +17,13 @@ export function NavLinks({ links }: { links: NavLink[] }) {
             href={link.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group flex flex-col items-center gap-1.5 py-2 text-base whitespace-nowrap",
-              active ? "font-semibold text-forest" : "font-medium text-ink hover:text-forest",
+              "transition-colors whitespace-nowrap shrink-0 py-1 border-b-2",
+              active
+                ? "font-semibold text-slate-950 border-[#A61B23]"
+                : "border-transparent hover:text-slate-950 hover:border-[#A61B23]",
             )}
           >
             {link.label}
-            <span className={cn("h-0.5 w-8 rounded-[2px]", active ? "bg-forest" : "bg-transparent group-hover:bg-line")} />
           </Link>
         );
       })}

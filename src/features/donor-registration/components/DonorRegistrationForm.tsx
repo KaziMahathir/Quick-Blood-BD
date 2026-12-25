@@ -1,139 +1,117 @@
-"use client";
+﻿"use client";
 
 import { useActionState, useState } from "react";
-import Link from "next/link";
-import { HeartHandshake, Quote } from "lucide-react";
-import { BLOOD_GROUPS as ALL_BLOOD_GROUPS } from "@/lib/blood/blood-groups";
-import { ALL_DISTRICTS } from "@/lib/geo/bangladesh";
+import { Eye, EyeOff } from "lucide-react";
+import { BLOOD_GROUPS } from "@/lib/blood/blood-groups";
 import { initialFormState } from "@/lib/forms/form-state";
 import { registerDonorAction } from "../actions/register-donor.action";
 
-export function DonorRegistrationForm({ donorCount, donations, activeRequestsCount }: {
-  donorCount:number; donations:number; activeRequestsCount:number;
-}) {
-  const [state,action,pending] = useActionState(registerDonorAction, initialFormState);
-  const registerError = state.status === 'error' ? Object.values(state.fieldErrors).join(' ') || state.message : '';
-  const [name,setName] = useState('');
-  const [phone,setPhone] = useState('');
-  const [lastDonationDate,setLastDonationDate] = useState('');
-  const [available,setAvailable] = useState(true);
+const inputStyle = "mt-1 block min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-950 focus-visible:outline-2 focus-visible:outline-[#A61B23]";
+
+function estimateStrength(password: string) {
+  const unique = new Set(password).size;
+  if (password.length < 8 || unique < 4) return 0;
+
+  const varied = /[a-z]/i.test(password) && /[^a-z\s]/i.test(password);
+  return unique >= 6 && (password.length >= 12 || (password.length >= 9 && varied)) ? 2 : 1;
+}
+
+const strengthLevels = [
+  { label: "Weak", width: "w-1/3", color: "bg-rose-600" },
+  { label: "Fair", width: "w-2/3", color: "bg-amber-500" },
+  { label: "Strong", width: "w-full", color: "bg-emerald-600" },
+] as const;
+
+export function DonorRegistrationForm({ next }: { next?: string }) {
+  const [state, action, pending] = useActionState(registerDonorAction, initialFormState);
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [available, setAvailable] = useState(true);
+  const [profile, setProfile] = useState({ name: "", phone: "", email: "", bloodGroup: "O+" });
+  const field = (name: keyof typeof profile) => ({
+    name,
+    value: profile[name],
+    onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+      setProfile(previous => ({ ...previous, [name]: event.target.value })),
+  });
+  const strength = strengthLevels[estimateStrength(password)]!;
+  const registerError = state.status === "error" ? Object.values(state.fieldErrors).join(" ") || state.message : "";
+  const verifyingDemo = state.status === "demo-verification";
+
   return (
-    <section className="page-width page-start pb-16">
-      <h1 className="page-title">Register as a Donor</h1>
-      <p className="page-intro">60 seconds to join. Save lives for free.</p>
-      <div className="page-gap grid items-start gap-8 lg:grid-cols-2">
+    <form action={action} className="space-y-3.5 text-sm text-slate-700">
+      {next && <input type="hidden" name="next" value={next} />}
+      <div hidden={verifyingDemo || state.status === "success"} className="space-y-3.5">
+        <label className="block">Full name
+          <input {...field("name")} autoComplete="name" required minLength={2} maxLength={80} className={inputStyle} />
+        </label>
+        <label className="block">Mobile number
+          <input {...field("phone")} type="tel" autoComplete="tel" required placeholder="01712 345 678" className={inputStyle} />
+        </label>
+        <label className="block">Blood group
+          <select {...field("bloodGroup")} className={inputStyle}>
+            {BLOOD_GROUPS.map(group => <option key={group}>{group}</option>)}
+          </select>
+        </label>
+        <input type="hidden" name="available" value={String(available)} />
+
+        <label className="block">Email address
+          <input {...field("email")} type="email" autoComplete="email" required maxLength={254} className={inputStyle} />
+        </label>
         <div>
-              <form action={action} className="space-y-3.5">
-                <input
-                  type="text" name="name" aria-label="Full name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Full name"
-                  className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E11D48]/20 focus:border-[#E11D48]"
-                />
-
-                <div className="grid grid-cols-2 gap-3">
-                  <select
-                    aria-label="Blood group"
-                    name="bloodGroup" defaultValue="O+"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E11D48]/20 focus:border-[#E11D48]"
-                  >
-                    {ALL_BLOOD_GROUPS.map((g) => (
-                      <option key={g} value={g}>
-                        {g}
-                      </option>
-                    ))}
-                  </select>
-
-                  <select
-                    aria-label="District" name="district" defaultValue="Dhaka"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E11D48]/20 focus:border-[#E11D48]"
-                  >
-                    {ALL_DISTRICTS.map((a) => (
-                      <option key={a} value={a}>
-                        {a}
-                      </option>
-                    ))}
-                  </select>
+          <label htmlFor="donor-password">Password</label>
+          <div className="relative">
+            <input id="donor-password" name="password" type={showPassword ? "text" : "password"}
+              autoComplete="new-password" required minLength={8} maxLength={128}
+              value={password} onChange={event => setPassword(event.target.value)}
+              aria-describedby="password-hint password-strength" className={inputStyle + " pr-16"}
+            />
+            <button type="button" aria-controls="donor-password"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              onClick={() => setShowPassword(visible => !visible)}
+              className="absolute inset-y-0 right-0 grid min-w-11 place-items-center rounded-lg text-slate-600 hover:text-[#A61B23] focus-visible:outline-2 focus-visible:outline-[#A61B23]">
+              {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
+            </button>
+          </div>
+          <p id="password-hint" className="mt-2 text-xs text-slate-600">At least 8 characters.</p>
+          <div id="password-strength" aria-live="polite" className="mt-2 text-xs font-medium">
+            {password && (
+              <>
+                <div aria-hidden="true" className="mb-1 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                  <div className={`h-full ${strength.width} ${strength.color}`} />
                 </div>
-
-                <input
-                  type="tel" name="phone" aria-label="Mobile number"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Phone number (e.g. 01712 345 678)"
-                  className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E11D48]/20 focus:border-[#E11D48]"
-                />
-
-                <div>
-                  <label htmlFor="lastDonation" className="block text-[11px] font-medium text-slate-500 mb-1">
-                    Last donation date (optional)
-                  </label>
-                  <input
-                    type="date" name="lastDonation" id="lastDonation"
-                    value={lastDonationDate}
-                    onChange={(e) => setLastDonationDate(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E11D48]/20 focus:border-[#E11D48]"
-                  />
-                </div>
-
-                {registerError && (
-                  <p className="text-xs font-medium text-[#B91130]" role="alert">
-                    {registerError}
-                  </p>
-                )}
-
-                <label className="flex items-center gap-2 text-xs text-slate-600">
-                  <input type="checkbox" checked={available} onChange={e=>setAvailable(e.target.checked)} className="accent-[#E11D48]" />
-                  Available for requests
-                </label>
-                <input type="hidden" name="available" value={String(available)} />
-                <button
-                  type="submit" disabled={pending}
-                  className="w-full py-3 rounded-lg bg-[#E11D48] hover:bg-[#BE123C] text-white text-sm font-semibold transition-colors cursor-pointer shadow-sm"
-                >
-                  Register as a Donor
-                </button>
-              </form>
-
-              <p className="mt-5 text-xs text-slate-500">
-                Already have an account?{' '}
-                <Link href="/dashboard" className="font-semibold text-[#B91130] hover:underline">Open dashboard</Link>
-                <Link href="/my-requests" className="ml-3 font-semibold text-[#B91130] hover:underline">My requests</Link>
-              </p>
-        </div>
-
-      {/* Right Crimson Testimonial & Stats Column */}
-      <div className="rounded-2xl bg-gradient-to-br from-[#E11D48] via-[#BE123C] to-[#9F1239] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16">
-        <div className="flex items-center gap-2 text-white/80">
-          <HeartHandshake className="w-6 h-6" aria-hidden="true" />
-        </div>
-
-        <div className="my-12 max-w-md">
-          <Quote className="w-8 h-8 text-white/40 mb-4" aria-hidden="true" />
-          <blockquote className="font-display text-xl sm:text-2xl font-semibold leading-snug text-white">
-            &ldquo;I found an O- donor for my mother within 10 minutes. This platform saved her
-            life.&rdquo;
-          </blockquote>
-          <p className="mt-4 text-sm text-white/80">— Rahim, Dhaka</p>
-        </div>
-
-        <div className="pt-6 border-t border-white/20 grid grid-cols-3 gap-4">
-          <div>
-            <p className="font-display text-2xl font-bold tabular-nums">{donorCount}</p>
-            <p className="text-xs text-white/75 mt-0.5">Real donors</p>
-          </div>
-          <div>
-            <p className="font-display text-2xl font-bold tabular-nums">{donations}+</p>
-            <p className="text-xs text-white/75 mt-0.5">Lives impacted</p>
-          </div>
-          <div>
-            <p className="font-display text-2xl font-bold tabular-nums">{activeRequestsCount}</p>
-            <p className="text-xs text-white/75 mt-0.5">Active requests</p>
+                <span className="sr-only">Password strength: </span>{strength.label}
+              </>
+            )}
           </div>
         </div>
+
+        {registerError && <p className="text-sm text-[#B91130]" role="alert">{registerError}</p>}
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={available} onChange={event => setAvailable(event.target.checked)} className="accent-[#E11D48]" />
+          Available for donation
+        </label>
+        <button type="submit" disabled={pending}
+          className="min-h-11 w-full rounded-lg bg-[#E11D48] px-4 font-semibold text-white hover:bg-[#BE123C] disabled:opacity-60">
+          {pending ? "Registering..." : "Register as a Donor"}
+        </button>
       </div>
-      </div>
-    </section>
+      {state.status === "success" && <p className="text-sm text-emerald-800" role="status">{state.message}</p>}
+      {verifyingDemo && (
+        <div className="space-y-3.5">
+          <h2 className="text-lg font-semibold text-slate-950">Verify your mobile number</h2>
+          <p className="text-sm text-slate-600">Local demo. Enter any six digits to continue. No SMS is sent.</p>
+          <label className="block">Verification code
+            <input name="demoCode" type="text" inputMode="numeric" autoComplete="one-time-code"
+              pattern="[0-9]{6}" maxLength={6} required className={inputStyle} />
+          </label>
+          {state.message && <p role="alert" className="text-sm text-[#B91130]">{state.message}</p>}
+          <button type="submit" disabled={pending}
+            className="min-h-11 w-full rounded-lg bg-[#E11D48] px-4 font-semibold text-white hover:bg-[#BE123C] disabled:opacity-60">
+            {pending ? "Verifying..." : "Verify and register"}
+          </button>
+        </div>
+      )}
+    </form>
   );
 }

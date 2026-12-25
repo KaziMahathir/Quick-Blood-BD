@@ -93,7 +93,7 @@ export function BottomCtaAndFooter({
                 <button
                   type="button"
                   onClick={onOpenEligibilityModal}
-                  className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap text-[14.5px] font-medium text-slate-950 underline-offset-4 transition-colors duration-150 hover:text-[#A61B23] hover:underline cursor-pointer"
+                  className="liquid-glass-btn group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold text-slate-900 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A61B23]"
                 >
                   <span>{foot.links.canIDonate}</span>
                   <ArrowRight
@@ -169,7 +169,7 @@ export function BottomCtaAndFooter({
           seamlessFooter ? 'bg-transparent' : 'qb-signature-gradient'
         } w-full text-slate-900 overflow-hidden border-t border-slate-200/70`}
       >
-        <div className="mx-auto w-full max-w-[1200px] px-6 pb-8 pt-12 sm:px-10 sm:pt-14 lg:px-12 lg:pt-16">
+        <div className="mx-auto w-full max-w-[1200px] px-4 pb-8 pt-10 sm:px-10 sm:pt-14 lg:px-12 lg:pt-16">
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:gap-12">
             {/* Brand & Tagline */}
             <div className="max-w-[260px] shrink-0">
@@ -179,7 +179,7 @@ export function BottomCtaAndFooter({
               >
                 <BrandLogo placement="footer" />
               </Link>
-              <p className="mt-3.5 text-[13.5px] leading-[1.6] text-slate-600">{foot.tagline}</p>
+              <p className="mt-3.5 text-xs sm:text-[13.5px] leading-[1.6] text-slate-600">{foot.tagline}</p>
               <div className="mt-5 flex items-center gap-2.5">
                 <a
                   href="#instagram"
@@ -214,18 +214,18 @@ export function BottomCtaAndFooter({
             {/* Navigation Columns */}
             <nav
               aria-label="Footer navigation"
-              className="grid flex-1 grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:max-w-[540px]"
+              className="grid flex-1 grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 sm:gap-y-8 sm:grid-cols-3 lg:max-w-[540px]"
             >
               <div>
-                <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#A61B23]">
+                <h3 className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-wider text-[#A61B23]">
                   {foot.columns.findBlood}
                 </h3>
-                <ul className="mt-3.5 space-y-2.5">
+                <ul className="mt-3 space-y-2 sm:mt-3.5 sm:space-y-2.5">
                   <li>
                     <button
                       type="button"
                       onClick={onJumpToSearch}
-                      className="text-left text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
+                      className="text-left text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
                     >
                       {foot.links.findDonors}
                     </button>
@@ -234,7 +234,7 @@ export function BottomCtaAndFooter({
                     <button
                       type="button"
                       onClick={onOpenRequestModal}
-                      className="text-left text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
+                      className="text-left text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
                     >
                       {foot.links.postRequest}
                     </button>
@@ -243,7 +243,7 @@ export function BottomCtaAndFooter({
                     <button
                       type="button"
                       onClick={() => onOpenUrgentModal()}
-                      className="text-left text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
+                      className="text-left text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
                     >
                       {foot.links.urgentRequests}
                     </button>
@@ -252,7 +252,7 @@ export function BottomCtaAndFooter({
                     <button
                       type="button"
                       onClick={onOpenBloodBanksModal}
-                      className="text-left text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
+                      className="text-left text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
                     >
                       {foot.links.bloodBanks}
                     </button>
@@ -261,15 +261,15 @@ export function BottomCtaAndFooter({
               </div>
 
               <div>
-                <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#A61B23]">
+                <h3 className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-wider text-[#A61B23]">
                   {foot.columns.donate}
                 </h3>
-                <ul className="mt-3.5 space-y-2.5">
+                <ul className="mt-3 space-y-2 sm:mt-3.5 sm:space-y-2.5">
                   <li>
                     <button
                       type="button"
                       onClick={onBecomeDonor}
-                      className="text-left text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
+                      className="text-left text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
                     >
                       {foot.links.becomeDonor}
                     </button>
@@ -278,7 +278,7 @@ export function BottomCtaAndFooter({
                     <button
                       type="button"
                       onClick={onOpenEligibilityModal}
-                      className="text-left text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
+                      className="text-left text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
                     >
                       {foot.links.canIDonate}
                     </button>
@@ -287,7 +287,7 @@ export function BottomCtaAndFooter({
                     <button
                       type="button"
                       onClick={onOpenStories}
-                      className="text-left text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
+                      className="text-left text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
                     >
                       {foot.links.stories}
                     </button>
@@ -296,14 +296,14 @@ export function BottomCtaAndFooter({
               </div>
 
               <div>
-                <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#A61B23]">
+                <h3 className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-wider text-[#A61B23]">
                   {foot.columns.safety}
                 </h3>
-                <ul className="mt-3.5 space-y-2.5">
+                <ul className="mt-3 space-y-2 sm:mt-3.5 sm:space-y-2.5">
                   <li>
                     <Link
                       href="/#safety"
-                      className="block text-left text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23]"
+                      className="block text-left text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23]"
                     >
                       {foot.links.howWeKeepSafe}
                     </Link>
@@ -312,7 +312,7 @@ export function BottomCtaAndFooter({
                     <button
                       type="button"
                       onClick={onOpenReportModal}
-                      className="text-left text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
+                      className="text-left text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950 transition-colors duration-150 hover:text-[#A61B23] cursor-pointer"
                     >
                       {foot.links.reportMisuse}
                     </button>
@@ -320,10 +320,10 @@ export function BottomCtaAndFooter({
                 </ul>
               </div>
               <div className="sm:hidden">
-                <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#A61B23]">
+                <h3 className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-wider text-[#A61B23]">
                   {language === 'bn' ? 'নীতিমালা' : 'Policies'}
                 </h3>
-                <div className="mt-3.5 flex flex-col items-start gap-2.5 text-[13.5px] font-medium leading-[1.45] text-slate-950">
+                <div className="mt-3 flex flex-col items-start gap-2 text-xs sm:text-[13.5px] font-medium leading-[1.45] text-slate-950">
                   {policyLinks}
                 </div>
               </div>
@@ -331,8 +331,8 @@ export function BottomCtaAndFooter({
           </div>
 
           {/* Quiet Fraud Safety Warning Row */}
-          <div className="mt-10 border-t border-slate-950/10 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="flex items-start gap-2.5 text-[12.5px] leading-[1.55] text-slate-800">
+          <div className="mt-8 border-t border-slate-950/10 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="flex items-start gap-2.5 text-[11px] sm:text-[12.5px] leading-[1.55] text-slate-800">
               <AlertTriangle
                 className="mt-0.5 h-4 w-4 shrink-0 text-[#A61B23]"
                 strokeWidth={1.9}
@@ -351,9 +351,9 @@ export function BottomCtaAndFooter({
           {/* Giant Interactive Wordmark (Footer Field style) */}
           <div
             aria-hidden="true"
-            className="mt-10 pt-4 select-none flex items-center justify-center overflow-hidden"
+            className="mt-8 pt-4 select-none flex items-center justify-center overflow-hidden"
           >
-            <div className="font-display font-bold tracking-[-0.04em] leading-[0.88] text-[clamp(2.75rem,11.5vw,9.5rem)] flex">
+            <div className="font-display font-bold tracking-[-0.04em] leading-[0.88] text-[clamp(2rem,10vw,9.5rem)] flex">
               {'QuickBlood BD'.split('').map((char, idx) => (
                 <span
                   key={`${char}-${idx}`}
@@ -368,7 +368,7 @@ export function BottomCtaAndFooter({
 
         {/* Bottom Copyright Bar */}
         <div className="w-full border-t border-slate-950/10 bg-white/30">
-          <div className="mx-auto flex w-full max-w-[1200px] flex-col items-start justify-between gap-3 px-6 py-4 text-[12.5px] font-medium text-slate-800 sm:flex-row sm:items-center sm:px-10 lg:px-12">
+          <div className="mx-auto flex w-full max-w-[1200px] flex-col items-start justify-between gap-3 px-4 py-4 text-[11px] sm:text-[12.5px] font-medium text-slate-800 sm:flex-row sm:items-center sm:px-10 lg:px-12">
             <p>{foot.copyright}</p>
 
             <div className="hidden flex-wrap items-center gap-7 sm:flex">{policyLinks}</div>

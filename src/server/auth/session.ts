@@ -1,16 +1,17 @@
-import { DEMO_USER_ID } from "@/server/db/seed";
+import { cookies } from "next/headers";
+import { getSignedInDonorId } from "./donor-auth";
 
-export interface SessionUser {
-  id: string;
-  firstName: string;
-  /** Verified mobile number, used as the contact on requests the user posts. */
-  phone: string;
-}
-
-/**
- * Returns the signed-in user. Until Auth.js and phone verification are connected the
- * prototype runs as one demo person ("Rafi"), so dashboard and "my requests" have someone to show.
- */
-export async function getCurrentUser(): Promise<SessionUser> {
-  return { id: DEMO_USER_ID, firstName: "Rafi", phone: "01712345678" };
+// Guest requests belong to one browser, never to a shared demo account.
+export async function getCurrentUser(createGuest = false) {
+  const donorId = await getSignedInDonorId();
+  if (donorId) return { id: donorId, phone: "" };
+  const jar = await cookies();
+  const existing = jar.get("qb-request-owner")?.value;
+  const token = existing && /^[a-f0-9-]{36}$/.test(existing) ? existing : crypto.randomUUID();
+  if (createGuest && token !== existing) {
+    jar.set("qb-request-owner", token, {
+      httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 2592000,
+    });
+  }
+  return { id: "guest-" + token, phone: "" };
 }

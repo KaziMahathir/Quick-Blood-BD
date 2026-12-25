@@ -205,7 +205,7 @@ function ContactCard({ accepted, request }: { accepted: AcceptedDonor; request: 
           </div>
         </>
       ) : (
-        <p className="rounded-md bg-paper p-6 text-sm leading-5 text-ink-muted">Only the person who asked can see {name}’s number.</p>
+        <p className="rounded-md bg-paper p-6 text-sm leading-5 text-ink-muted">The mobile number is private.</p>
       )}
     </section>
   );

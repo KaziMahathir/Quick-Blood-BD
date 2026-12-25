@@ -1,37 +1,74 @@
-import { Container } from "@/components/layout/Container";
-
-const PROMISES = [
-  { badge: "Today", title: "Only donors who can give today", body: "Availability and the last donation date decide who you see." },
-  { badge: "0", title: "Public phone numbers", body: "A number is shared only after the donor accepts your request." },
-  { badge: "60 s", title: "Our target from search to first call", body: "We test every screen against it." },
-  { badge: "Free", title: "No fees. Never pay a donor.", body: "Anyone asking for bKash money in advance is reported." },
+const CARDS = [
+  {
+    kicker: "01 · DIRECT",
+    title: "Real people, direct calls",
+    description:
+      "Search verified volunteer donors by blood group and area. Reach them directly without waiting on middlemen or Facebook group approvals.",
+  },
+  {
+    kicker: "02 · SMART MATCH",
+    title: "Automatic blood compatibility",
+    description:
+      "Not sure which groups can donate to O− or AB+? Our search automatically includes medically compatible donor groups when needed.",
+  },
+  {
+    kicker: "03 · SAFE COOLDOWN",
+    title: "90-day health protection",
+    description:
+      "Donors who gave recently are automatically rested for 90 days so nobody is called before it is safe to donate again.",
+  },
+  {
+    kicker: "04 · ZERO BROKERS",
+    title: "100% free, always",
+    description:
+      "Voluntary blood donation only. We never charge fees and actively ban anyone asking for money or advance bKash/Nagad payments.",
+  },
 ];
 
 export function Promises() {
   return (
-    <section aria-labelledby="promises" className="bg-white">
-      <Container className="flex flex-col gap-10 pt-[74px] pb-[78px] lg:px-20">
-        <div className="flex flex-col items-center gap-2.5 text-center">
-          <p className="text-[11px] leading-4 font-semibold tracking-[0.14em] text-[#53616b]">HOW QUICK BLOOD WORKS</p>
-          <h2 id="promises" className="font-display text-4xl leading-[44px] font-semibold tracking-[-0.03em] text-[#18232d] lg:text-[52px] lg:leading-[60px]">
-            Fast because it&apos;s honest
+    <section
+      id="about"
+      aria-labelledby="value-prop-heading"
+      className="bg-white py-16 sm:py-24 border-t border-slate-100"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-[#A61B23] uppercase">
+            WHY QUICKBLOOD BD
+          </p>
+          <h2
+            id="value-prop-heading"
+            className="font-display mt-2.5 text-3xl sm:text-4xl font-semibold tracking-[-0.015em] text-slate-950"
+          >
+            Built for emergencies, designed for trust
           </h2>
-          <p className="max-w-[630px] text-lg leading-[27px] text-[#475762]">
-            No stale lists, no public numbers, no fees. These are rules the product enforces, not promises on a poster.
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+            Every feature is built around what Bangladeshi families and hospitals actually need at 2 AM.
           </p>
         </div>
-        <ul className="grid gap-3.5 md:grid-cols-2">
-          {PROMISES.map((promise) => (
-            <li key={promise.title} className="flex min-h-[172px] flex-col items-start gap-3.5 rounded-[20px] bg-mist px-6 py-[22px]">
-              <span className="flex h-11 min-w-12 items-center justify-center rounded-[11px] bg-[#182633] px-3 text-base leading-5 font-semibold text-white">{promise.badge}</span>
-              <div className="flex flex-col gap-[5px]">
-                <h3 className="text-[19px] leading-[25px] font-semibold text-[#18232d]">{promise.title}</h3>
-                <p className="text-base leading-6 text-[#475762]">{promise.body}</p>
+
+        <div className="mt-11 grid grid-cols-1 md:grid-cols-2 gap-5">
+          {CARDS.map((item) => (
+            <div
+              key={item.title}
+              className="bg-[#F4F6F9] rounded-2xl border border-slate-200/80 p-6 sm:p-7 flex flex-col justify-between"
+            >
+              <div>
+                <span className="inline-block px-2.5 py-1 text-xs font-mono font-semibold text-white bg-[#161B26] rounded-md">
+                  {item.kicker}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-slate-950 tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                  {item.description}
+                </p>
               </div>
-            </li>
+            </div>
           ))}
-        </ul>
-      </Container>
+        </div>
+      </div>
     </section>
   );
 }

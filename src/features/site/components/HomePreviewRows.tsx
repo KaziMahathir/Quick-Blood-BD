@@ -18,7 +18,7 @@ export function HomePreviewRows({
   onRespondRequest,
 }: HomePreviewRowsProps) {
 
-  const recentRequests = urgentRequests.slice(0, 3);
+  const recentRequests = urgentRequests.slice(0, 4);
 
   return (
     <section className="bg-transparent py-14 sm:py-16">
@@ -41,7 +41,7 @@ export function HomePreviewRows({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 min-[700px]:grid-cols-3 min-[1600px]:grid-cols-4 gap-5">
             {recentRequests.map((req) => (
               <RequestCard key={req.id} request={req} heading="h3" onRespondRequest={onRespondRequest} />
             ))}

@@ -95,7 +95,7 @@ export async function askMoreDonors(code: string, ownerId: string, donorIds: rea
 /** A donor answers a direct ask. Called from the donor's side (C4) or the dev simulator. */
 export async function respondToAsk(code: string, donorId: string, accept: boolean, now = new Date()): Promise<AskResult> {
   const request = await bloodRequestRepository.findByCode(code);
-  if (!request || request.status !== "open") return { ok: false, reason: "This request is no longer open." };
+  if (!request || request.neededBy <= now || request.status !== "open") return { ok: false, reason: "This request is no longer open." };
   const response = request.responses.find((r) => r.donorId === donorId);
   if (!response || response.status !== "asked") return { ok: false, reason: "There is nothing to answer." };
   const responses = request.responses.map((r) =>
@@ -139,7 +139,7 @@ export async function getDirectAskView(code: string, viewerId: string, now = new
   const request: BloodRequest | null = await bloodRequestRepository.findByCode(code);
   if (!request || request.kind !== "direct" || request.responses.length === 0) return null;
   const isOwner = request.ownerId === viewerId;
-  const open = request.status === "open";
+  const open = request.status === "open" && request.neededBy > now;
 
   const accepted: AcceptedDonor[] = [];
   for (const response of request.responses.filter(hasCommitted)) {

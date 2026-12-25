@@ -1,4 +1,6 @@
 "use client";
+import { useContext } from "react";
+import { SignedInContext } from "./SignedInContext";
 import {useRouter} from 'next/navigation';
 import type { BloodBank } from '@/features/blood-banks/types';
 import type { CommunityStory } from './types/blood';
@@ -47,6 +49,7 @@ export function SiteView({currentPage, district="Dhaka", locale, donors=[], urge
   children?: React.ReactNode;
 }) {
   const router = useRouter();
+  const signedIn = useContext(SignedInContext);
   const [story,setStory] = useState<CommunityStory | null>(null);
   const [language,changeLanguage] = useState(locale);
   const setLanguage = (value:Language) => {
@@ -76,10 +79,10 @@ export function SiteView({currentPage, district="Dhaka", locale, donors=[], urge
     <div className="min-h-screen bg-white text-slate-900">
       <Navbar
           language={language}
-          signedInDonor={null}
+          signedIn={signedIn}
           onChangeLanguage={setLanguage}
           onOpenRequestModal={openRequestPage}
-          onOpenSignInModal={() => router.push('/donate')}
+          onOpenSignInModal={() => router.push(signedIn ? '/dashboard' : '/sign-in')}
           onJumpToSearch={jumpToSearch}
           onOpenRequestsPage={openRequestsPage}
           onOpenBloodBanks={() => openBloodBanksPage()}
@@ -161,7 +164,7 @@ export function SiteView({currentPage, district="Dhaka", locale, donors=[], urge
           <>
             <HeroSection
               language={language}
-              isSignedIn={false}
+              isSignedIn={signedIn}
               donors={donors}
               urgentRequests={urgentRequests}
               searchBloodGroup={searchBloodGroup}

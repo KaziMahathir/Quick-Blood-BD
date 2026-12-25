@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
+import Image from "next/image";
 import { initialsOf } from "@/components/ui/Avatar";
 import { Badge, displayGroup, GroupBadge } from "@/components/ui/Badge";
 import { FraudTip } from "@/components/ui/FraudTip";

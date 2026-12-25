@@ -1,4 +1,5 @@
-import { useSearchParams } from 'next/navigation';
+﻿import { useSearchParams } from 'next/navigation';
+import { monthsAgo } from '@/lib/format/date';
 import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
@@ -53,9 +54,11 @@ export function FindBloodPage({
   onOpenRequestPage,
 }: FindBloodPageProps) {
   const [bloodGroup, setBloodGroup] = useState<BloodGroup | 'All'>(initialBloodGroup);
-  const requestedArea = useSearchParams().get('area');
+  const params = useSearchParams();
+  const requestedArea = params.get('area');
+  const includeCompatible = params.get('compatible') !== 'false';
   const [area, setArea] = useState(() =>
-    requestedArea && (DHAKA_AREAS.includes(requestedArea) || donors.some(d => d.area === requestedArea))
+    requestedArea && (DHAKA_AREAS.includes(requestedArea) || donors.some(d => d.area.toLowerCase() === requestedArea.toLowerCase()))
       ? requestedArea : initialArea
   );
   const [availableOnly, setAvailableOnly] = useState<boolean>(true);
@@ -63,7 +66,7 @@ export function FindBloodPage({
 
   const filteredDonors = useMemo(() => {
     const allowedGroups: BloodGroup[] | null =
-      bloodGroup === 'All' ? null : getCompatibleDonorGroups(bloodGroup);
+      bloodGroup === 'All' ? null : includeCompatible ? getCompatibleDonorGroups(bloodGroup) : [bloodGroup];
 
     const normalizedArea = area.trim().toLowerCase();
     const matchAnyArea = !normalizedArea || normalizedArea === 'all dhaka' || normalizedArea === 'all';
@@ -84,7 +87,7 @@ export function FindBloodPage({
         }
         return b.totalDonations - a.totalDonations;
       });
-  }, [donors, bloodGroup, area, availableOnly]);
+  }, [donors, bloodGroup, area, availableOnly, includeCompatible]);
 
   const resetFilters = () => {
     setBloodGroup('All');
@@ -272,8 +275,10 @@ export function FindBloodPage({
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-slate-400">
-                      Last donated: {donor.lastDonationDate || 'First-time donor'}
+                    <p className="text-xs text-slate-600">
+                      {donor.lastDonationDate
+                        ? `Last donated ${monthsAgo(new Date(donor.lastDonationDate))}`
+                        : 'No previous donation'}
                     </p>
                   </div>
 
@@ -289,3 +294,5 @@ export function FindBloodPage({
     </div>
   );
 }
+
+

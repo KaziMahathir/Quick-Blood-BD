@@ -1,12 +1,14 @@
 import { BrandLogo } from './BrandLogo';
-import { useState } from 'react';
-import { Menu, X, Megaphone } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { usePathname } from 'next/navigation';
+import { Menu, X, Megaphone, CircleUserRound } from 'lucide-react';
 import { HOMEPAGE_COPY, type Language } from '../data/copy';
-import type { Donor } from '../types/blood';
+
 
 interface NavbarProps {
   language: Language;
-  signedInDonor: Donor | null;
+  signedIn: boolean;
   onChangeLanguage: (lang: Language) => void;
   onOpenRequestModal: () => void;
   onOpenSignInModal: () => void;
@@ -20,7 +22,7 @@ interface NavbarProps {
 
 export function Navbar({
   language,
-  signedInDonor,
+  signedIn,
   onChangeLanguage: _onChangeLanguage,
   onOpenRequestModal,
   onOpenSignInModal,
@@ -32,7 +34,47 @@ export function Navbar({
   onGoHome,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuMounted, setMenuMounted] = useState(false);
+  const [menuVisible, setMenuVisible] = useState(false);
+  const pathname = usePathname();
   const t = HOMEPAGE_COPY[language].nav;
+  const menuItem = (active: boolean) =>
+    `flex min-h-14 w-full items-center gap-4 border-t border-slate-400 px-5 text-left text-2xl font-medium transition-colors hover:text-[#A61B23] sm:px-7 ${active ? 'text-[#A61B23]' : 'text-slate-950'}`;
+  const menuNumber = (active: boolean) =>
+    `w-5 text-[10px] font-semibold ${active ? 'text-[#A61B23]' : 'text-slate-600'}`;
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      const mount = window.setTimeout(() => setMenuMounted(true), 0);
+      return () => window.clearTimeout(mount);
+    }
+    const hide = window.setTimeout(() => setMenuVisible(false), 0);
+    const remove = window.setTimeout(() => setMenuMounted(false), 320);
+    return () => {
+      window.clearTimeout(hide);
+      window.clearTimeout(remove);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!menuMounted) return;
+    const frame = requestAnimationFrame(() => setMenuVisible(mobileMenuOpen));
+    return () => cancelAnimationFrame(frame);
+  }, [menuMounted, mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!menuMounted) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuMounted]);
 
   return (
     <div className="sticky top-0 z-40 w-full">
@@ -64,7 +106,7 @@ export function Navbar({
 
       {/* Main 3-Zone Liquid Glass Navigation Bar */}
       <header className="liquid-glass !border-x-0 !border-t-0 w-full">
-        <div className="page-width h-16 flex items-center justify-between min-[1120px]:grid min-[1120px]:grid-cols-[auto_1fr_auto] gap-2 sm:gap-6">
+        <div className="page-width h-16 flex items-center justify-between max-[360px]:px-2 min-[1120px]:grid min-[1120px]:grid-cols-[auto_1fr_auto] gap-1 sm:gap-6">
           {/* Zone 1: Brand Wordmark */}
           <a
             href="#top"
@@ -130,21 +172,17 @@ export function Navbar({
               type="button"
               onClick={onOpenSignInModal}
               className={
-                signedInDonor
-                  ? 'inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A61B23]'
+                signedIn
+                  ? 'inline-flex size-11 items-center justify-center text-slate-900 hover:text-[#A61B23] rounded-lg transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A61B23]'
                   : 'liquid-glass-btn px-2 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-slate-900 rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A61B23]'
               }
             >
-              {signedInDonor ? (
+              {signedIn ? (
                 <>
-                  <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-[#A61B23] text-white text-[11px] font-semibold leading-none">
-                    {signedInDonor.bloodGroup}
-                  </span>
-                  <span>{signedInDonor.name.split(' ')[0]}</span>
+                  <CircleUserRound className="size-5" strokeWidth={1.8} aria-hidden="true" />
+                  <span className="sr-only">{language === 'bn' ? 'প্রোফাইল' : 'My profile'}</span>
                 </>
-              ) : (
-                t.signIn
-              )}
+              ) : t.signIn}
             </button>
             <button
               type="button"
@@ -159,19 +197,25 @@ export function Navbar({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="min-[1120px]:hidden p-1.5 sm:p-2.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition-colors"
+              className="min-[1120px]:hidden grid size-11 place-items-center sm:size-auto sm:p-2.5 text-slate-700 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Navigation */}
-        {mobileMenuOpen && (
+        {/* Mobile full-screen navigation */}
+        {menuMounted && createPortal(
           <nav
             aria-label="Mobile navigation"
-            className="min-[1120px]:hidden liquid-glass !border-x-0 !border-b-0 px-4 py-3 space-y-1"
+            className={`fixed inset-x-0 bottom-0 top-24 z-30 flex min-[1120px]:hidden flex-col overflow-y-auto border-t border-white/60 bg-white/75 text-slate-950 shadow-xl backdrop-blur-xl backdrop-saturate-150 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${menuVisible ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0 pointer-events-none'}`}
           >
+            <p className="px-5 pb-2 pt-8 text-xs font-semibold uppercase tracking-widest text-[#A61B23] sm:px-7 sm:pt-12">Menu</p>
+            <button type="button" onClick={() => { setMobileMenuOpen(false); onGoHome?.(); }}
+              aria-current={pathname === '/' ? 'page' : undefined}
+              className={menuItem(pathname === '/')}>
+              <span className={menuNumber(pathname === '/')}>00</span>Home
+            </button>
             <a
               href="#find-donors"
               onClick={(e) => {
@@ -179,9 +223,10 @@ export function Navbar({
                 setMobileMenuOpen(false);
                 onJumpToSearch();
               }}
-              className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
+              aria-current={pathname === '/find' ? 'page' : undefined}
+              className={menuItem(pathname === '/find')}
             >
-              {t.findBlood}
+              <span className={menuNumber(pathname === '/find')}>01</span>{t.findBlood}
             </a>
             <button
               type="button"
@@ -189,9 +234,10 @@ export function Navbar({
                 setMobileMenuOpen(false);
                 onOpenRequestsPage?.();
               }}
-              className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
+              aria-current={pathname === '/requests' ? 'page' : undefined}
+              className={menuItem(pathname === '/requests')}
             >
-              {t.donate}
+              <span className={menuNumber(pathname === '/requests')}>02</span>{t.donate}
             </button>
             <button
               type="button"
@@ -199,19 +245,10 @@ export function Navbar({
                 setMobileMenuOpen(false);
                 onOpenBloodBanks?.();
               }}
-              className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
+              aria-current={pathname === '/blood-banks' ? 'page' : undefined}
+              className={menuItem(pathname === '/blood-banks')}
             >
-              {t.bloodBanks}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenRequestModal();
-              }}
-              className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
-            >
-              {t.requestBlood}
+              <span className={menuNumber(pathname === '/blood-banks')}>03</span>{t.bloodBanks}
             </button>
             <button
               type="button"
@@ -219,9 +256,10 @@ export function Navbar({
                 setMobileMenuOpen(false);
                 onOpenStories?.();
               }}
-              className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
+              aria-current={pathname === '/stories' ? 'page' : undefined}
+              className={menuItem(pathname === '/stories')}
             >
-              {t.stories}
+              <span className={menuNumber(pathname === '/stories')}>04</span>{t.stories}
             </button>
             <button
               type="button"
@@ -229,24 +267,20 @@ export function Navbar({
                 setMobileMenuOpen(false);
                 onOpenAbout?.();
               }}
-              className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
+              aria-current={pathname === '/about' ? 'page' : undefined}
+              className={menuItem(pathname === '/about')}
             >
-              {t.about}
+              <span className={menuNumber(pathname === '/about')}>05</span>{t.about}
             </button>
-            <div className="pt-2 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenRequestModal();
-                }}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#131924] hover:bg-[#1E2636] rounded-lg transition-colors"
-              >
-                <span>{t.requestBlood}</span>
-                <Megaphone className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <div className="border-t border-slate-400 p-5 sm:p-7">
+              <button type="button" onClick={() => { setMobileMenuOpen(false); onOpenRequestModal(); }}
+                aria-current={pathname === '/request' ? 'page' : undefined}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#131924] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1E2636] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A61B23]">
+                {t.requestBlood}<Megaphone className="size-4" aria-hidden="true" />
               </button>
             </div>
-          </nav>
+          </nav>,
+          document.body
         )}
       </header>
     </div>

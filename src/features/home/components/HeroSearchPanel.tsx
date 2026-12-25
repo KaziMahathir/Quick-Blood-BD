@@ -1,149 +1,213 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useMemo, useState, type FormEvent } from "react";
+import { ArrowRight, Building2, Droplet, MapPin, Search } from "lucide-react";
 import { routes } from "@/config/site";
 import { KNOWN_HOSPITALS } from "@/features/blood-requests/data/hospitals";
 import { BLOOD_GROUPS, type BloodGroup } from "@/lib/blood/blood-groups";
 import { compatibleDonorGroups } from "@/lib/blood/compatibility";
 import { ALL_DISTRICTS } from "@/lib/geo/bangladesh";
-import { cn } from "@/lib/cn";
-import { displayGroup } from "./UrgentCard";
 
-type Mode = "find" | "request" | "donate";
+type Mode = "find" | "request" | "banks";
 
-const TABS: Array<{ mode: Mode; label: string; icon: string }> = [
-  { mode: "find", label: "Find blood", icon: "/home/tab-blood.svg" },
-  { mode: "request", label: "Request blood", icon: "/home/tab-megaphone.svg" },
-  { mode: "donate", label: "Become a donor", icon: "/home/tab-give.svg" },
+const TABS = [
+  { id: "find" as const, label: "Find Donors", icon: Search },
+  { id: "request" as const, label: "Post Request", icon: Droplet },
+  { id: "banks" as const, label: "Blood Banks", icon: Building2 },
 ];
 
-const ACTION: Record<Mode, { label: string; groupLabel: string }> = {
-  find: { label: "Show donors", groupLabel: "Blood group needed" },
-  request: { label: "Post request", groupLabel: "Blood group needed" },
-  donate: { label: "Register", groupLabel: "Your blood group" },
+const BUTTON_LABELS: Record<Mode, string> = {
+  find: "Show Donors",
+  request: "Post Request",
+  banks: "Find Blood Banks",
 };
 
-/** "B− (+ O−)": the patient's group plus the donor groups searched alongside it. */
-function groupOptionLabel(group: BloodGroup, mode: Mode): string {
-  if (mode === "donate") return displayGroup(group);
-  const extra = compatibleDonorGroups(group).slice(1);
-  if (extra.length === 0) return displayGroup(group);
-  if (extra.length === BLOOD_GROUPS.length - 1) return `${displayGroup(group)} (+ all groups)`;
-  return `${displayGroup(group)} (+ ${extra.map(displayGroup).join(", ")})`;
-}
-
-function SelectField({ label, icon, className, children, ...rest }: { label: string; icon: string; className?: string; children: ReactNode } & React.ComponentProps<"select">) {
-  const id = useId();
-  return (
-    <div className={cn("flex flex-col gap-2.5", className)}>
-      <label htmlFor={id} className="text-base font-semibold text-ink">
-        {label}
-      </label>
-      <div className="relative">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={icon} alt="" width={24} height={24} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2" />
-        <select
-          id={id}
-          className="h-16 w-full appearance-none truncate rounded-[10px] border-2 border-line bg-white pr-11 pl-[52px] text-lg font-medium text-ink outline-none hover:border-[#cfd7dd] focus-visible:border-forest"
-          {...rest}
-        >
-          {children}
-        </select>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/home/field-down.svg" alt="" width={20} height={20} className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2" />
-      </div>
-    </div>
-  );
-}
-
-/** White search panel under the hero: three tabs sharing one group / district / hospital form. */
+/** Overlapping 3-tab quick search card under the hero. */
 export function HeroSearchPanel() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("find");
   const [group, setGroup] = useState<BloodGroup>("B-");
   const [district, setDistrict] = useState("Dhaka");
-  const [hospital, setHospital] = useState("Dhaka Medical College Hospital");
+  const [hospital, setHospital] = useState("");
+  const [includeCompatible, setIncludeCompatible] = useState(true);
 
-  const hospitals = useMemo(() => KNOWN_HOSPITALS.filter((h) => h.district === district), [district]);
+  const hospitals = useMemo(
+    () => KNOWN_HOSPITALS.filter((h) => h.district === district),
+    [district],
+  );
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const params = new URLSearchParams({ group, district });
-    if (hospital && mode !== "donate") params.set("hospital", hospital);
-    const target = mode === "find" ? routes.find : mode === "request" ? routes.request : routes.donate;
+    const params = new URLSearchParams();
+    if (mode !== "banks") {
+      params.set("group", group);
+    }
+    params.set("district", district);
+    if (hospital && mode === "request") {
+      params.set("hospital", hospital);
+    }
+    const target =
+      mode === "find" ? routes.find : mode === "request" ? routes.request : routes.bloodBanks;
     router.push(`${target}?${params.toString()}`);
   };
 
   return (
-    <div id="search" className="scroll-mt-28 rounded-2xl bg-white px-5 pb-6 shadow-[0_4px_8px_rgba(0,0,0,0.2)] sm:px-10 sm:pb-8">
-      <div role="tablist" aria-label="What do you need?" className="flex">
+    <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+      {/* 3 Search Mode Tabs */}
+      <div
+        role="tablist"
+        aria-label="Blood network quick search"
+        className="grid min-w-0 grid-cols-3 border-b border-slate-200 bg-slate-50/70"
+      >
         {TABS.map((tab) => {
-          const active = tab.mode === mode;
+          const Icon = tab.icon;
+          const isActive = mode === tab.id;
           return (
             <button
-              key={tab.mode}
-              type="button"
+              key={tab.id}
               role="tab"
-              aria-selected={active}
-              onClick={() => setMode(tab.mode)}
-              className={cn(
-                "flex flex-1 items-center justify-center gap-3 py-5 text-sm sm:py-7 sm:text-lg",
-                active ? "border-b-4 border-forest font-semibold text-forest" : "border-b-2 border-line font-medium text-ink hover:text-forest",
-              )}
+              type="button"
+              aria-selected={isActive}
+              onClick={() => setMode(tab.id)}
+              className={`flex min-w-0 min-h-11 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[10px] leading-tight text-center sm:min-h-0 sm:flex-row sm:gap-2 sm:px-3 sm:py-3.5 sm:text-sm font-semibold transition-colors cursor-pointer border-b-2 ${
+                isActive
+                  ? "bg-white text-slate-950 border-[#A61B23]"
+                  : "text-slate-600 hover:text-slate-900 border-transparent"
+              }`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={tab.icon} alt="" width={24} height={24} className={cn("hidden sm:block", !active && "grayscale brightness-0")} />
-              {tab.label}
+              <Icon className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
+              <span>{tab.label}</span>
             </button>
           );
         })}
       </div>
 
-      <form onSubmit={submit} className="flex flex-col gap-5 py-6 sm:py-8 lg:flex-row lg:items-end">
-        <SelectField label={ACTION[mode].groupLabel} icon="/home/field-blood.svg" className="lg:w-[280px]" value={group} onChange={(e) => setGroup(e.target.value as BloodGroup)}>
-          {BLOOD_GROUPS.map((g) => (
-            <option key={g} value={g}>
-              {groupOptionLabel(g, mode)}
-            </option>
-          ))}
-        </SelectField>
-        <SelectField
-          label="District"
-          icon="/home/field-loc.svg"
-          className="lg:w-[240px]"
-          value={district}
-          onChange={(e) => {
-            setDistrict(e.target.value);
-            setHospital("");
-          }}
-        >
-          {ALL_DISTRICTS.map((d) => (
-            <option key={d}>{d}</option>
-          ))}
-        </SelectField>
-        {mode !== "donate" && (
-          <SelectField label="Hospital (optional)" icon="/home/field-hosp.svg" className="lg:w-[400px]" value={hospital} onChange={(e) => setHospital(e.target.value)}>
-            <option value="">Any hospital</option>
-            {hospitals.map((h) => (
-              <option key={h.name} value={h.name}>
-                {h.name.replace(" Hospital", "")}
-              </option>
-            ))}
-          </SelectField>
-        )}
-        <button type="submit" className="flex h-16 flex-1 items-center justify-center gap-3 rounded-[10px] bg-brand px-7 text-lg font-semibold text-white hover:bg-brand-strong">
-          {ACTION[mode].label}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/home/arrow-right-white.svg" alt="" width={24} height={24} />
-        </button>
-      </form>
+      {/* Search Form Fields */}
+      <form onSubmit={submit} className="p-3 sm:p-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-end">
+          {/* Field 1: Blood Group */}
+          <div className="md:col-span-3">
+            <label
+              htmlFor="hero-blood-group"
+              className="block text-xs font-semibold text-slate-700 mb-1.5"
+            >
+              Blood group needed
+            </label>
+            <div className="relative">
+              <Droplet
+                className="w-4 h-4 text-[#A61B23] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <select
+                id="hero-blood-group"
+                value={group}
+                onChange={(e) => setGroup(e.target.value as BloodGroup)}
+                disabled={mode === "banks"}
+                className="w-full pl-9 pr-3 min-h-10 py-2 text-[13px] sm:py-2.5 sm:text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A61B23]/25 focus:border-[#A61B23] disabled:bg-slate-50 disabled:text-slate-400"
+              >
+                {BLOOD_GROUPS.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
-      <p className="flex items-start justify-center gap-2.5 text-center text-sm text-ink-muted sm:items-center sm:text-base">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/home/shield-green.svg" alt="" width={20} height={20} className="shrink-0" />
-        Only donors who can give today · compatible groups included · numbers shared only when a donor says yes
-      </p>
+          {/* Field 2: District */}
+          <div className="md:col-span-3">
+            <label
+              htmlFor="hero-district"
+              className="block text-xs font-semibold text-slate-700 mb-1.5"
+            >
+              District
+            </label>
+            <div className="relative">
+              <MapPin
+                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <select
+                id="hero-district"
+                value={district}
+                onChange={(e) => {
+                  setDistrict(e.target.value);
+                  setHospital("");
+                }}
+                className="w-full pl-9 pr-3 min-h-10 py-2 text-[13px] sm:py-2.5 sm:text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A61B23]/25 focus:border-[#A61B23]"
+              >
+                {ALL_DISTRICTS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Field 3: Hospital (optional) */}
+          <div className="md:col-span-3">
+            <label
+              htmlFor="hero-hospital"
+              className="block text-xs font-semibold text-slate-700 mb-1.5"
+            >
+              Hospital (optional)
+            </label>
+            <div className="relative">
+              <Building2
+                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <select
+                id="hero-hospital"
+                value={hospital}
+                onChange={(e) => setHospital(e.target.value)}
+                disabled={mode === "banks"}
+                className="w-full pl-9 pr-3 min-h-10 py-2 text-[13px] sm:py-2.5 sm:text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A61B23]/25 focus:border-[#A61B23] disabled:bg-slate-50 disabled:text-slate-400"
+              >
+                <option value="">Any hospital in {district}</option>
+                {hospitals.map((h) => (
+                  <option key={h.name} value={h.name}>
+                    {h.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Submit CTA */}
+          <div className="md:col-span-3">
+            <button
+              type="submit"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-10 py-2 px-5 bg-[#A61B23] hover:bg-[#8A141B] text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A61B23]"
+            >
+              <span>{BUTTON_LABELS[mode]}</span>
+              <ArrowRight className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Helper Note */}
+        <div className="mt-3 pt-2 border-t border-slate-100 sm:mt-4 sm:pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+          <span>
+            Every donor is phone-verified · Free, direct contact with zero brokers.
+          </span>
+          {mode === "find" && (
+            <label className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer shrink-0">
+              <input
+                type="checkbox"
+                checked={includeCompatible}
+                onChange={(e) => setIncludeCompatible(e.target.checked)}
+                className="rounded border-slate-300 text-[#A61B23] focus:ring-[#A61B23]"
+              />
+              <span>
+                Include compatible ({compatibleDonorGroups(group).join(", ")})
+              </span>
+            </label>
+          )}
+        </div>
+      </form>
     </div>
   );
 }

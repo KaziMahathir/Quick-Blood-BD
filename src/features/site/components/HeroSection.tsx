@@ -1,5 +1,6 @@
 ﻿const heroMapImage = '/images/hero_bd_map.png';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -78,19 +79,13 @@ export function HeroSection({
   onOpenBloodBanksModal,
   onOpenReportModal: _onOpenReportModal,
 }: HeroSectionProps) {
+  const router = useRouter();
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const [includeCompatible, setIncludeCompatible] = useState(true);
   const [pledgeDonor, setPledgeDonor] = useState<Donor | null>(null);
 
   const t = HOMEPAGE_COPY[language].hero;
-
-  const matchingDonors = filterDonors(donors, {
-    bloodGroup: searchBloodGroup,
-    area: searchArea,
-    needBy: searchNeedBy,
-    includeCompatible,
-  });
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,15 +101,13 @@ export function HeroSection({
       onOpenBloodBanksModal(searchArea);
       return;
     }
-    setHasSearched(true);
+    const params = new URLSearchParams();
+    if (searchBloodGroup !== 'All') params.set('group', searchBloodGroup);
+    if (searchArea.trim() && searchArea !== 'All Dhaka') params.set('area', searchArea.trim());
+    if (!includeCompatible) params.set('compatible', 'false');
+    params.set('needBy', searchNeedBy);
+    router.push('/find' + (params.size ? '?' + params.toString() : ''));
   };
-
-  const confirmRevealContact = (donor: Donor) => {
-    window.location.assign("/donors/" + encodeURIComponent(donor.id));
-    setPledgeDonor(null);
-  };
-
-
 
   return (
     <section id="top" className="relative bg-transparent pb-4 sm:pb-6">
@@ -156,8 +149,8 @@ export function HeroSection({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Copy & CTAs */}
             <div className="lg:col-span-7 text-white">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 backdrop-blur-md text-[11.5px] font-semibold tracking-[0.06em] uppercase text-white/95 mb-7">
-                <Heart className="w-3.5 h-3.5 text-[#D92332] shrink-0" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:gap-2 sm:px-4 sm:py-1.5 rounded-full bg-white/[0.08] border border-white/15 backdrop-blur-md text-[9px] sm:text-[11.5px] font-semibold tracking-[0.03em] sm:tracking-[0.06em] uppercase text-white/95 mb-5 sm:mb-7">
+                <Heart className="size-3 sm:size-3.5 text-[#D92332] shrink-0" aria-hidden="true" />
                 <span>{t.eyebrowBadge}</span>
               </div>
               <h1
@@ -185,7 +178,7 @@ export function HeroSection({
               </p>
 
               {/* Hero CTAs */}
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href={{
                     pathname: '/find',
@@ -196,7 +189,7 @@ export function HeroSection({
                   }}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[15px] font-semibold text-white bg-[#A61B23] hover:bg-[#8A141B] rounded-lg shadow-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A61B23] focus-visible:ring-offset-2"
                 >
-                  <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Search className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
                   <span>{t.primaryCta}</span>
                 </Link>
                 <button
@@ -207,7 +200,7 @@ export function HeroSection({
                   {isSignedIn ? (
                     <>
                       <span>Post a request</span>
-                      <Megaphone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <Megaphone className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
                     </>
                   ) : (
                     <>
@@ -253,7 +246,7 @@ export function HeroSection({
           <div
             role="tablist"
             aria-label="Blood network quick search"
-            className="grid grid-cols-3 border-b border-slate-200 bg-slate-50/70"
+            className="grid min-w-0 grid-cols-3 border-b border-slate-200 bg-slate-50/70"
           >
             {(
               [
@@ -271,13 +264,13 @@ export function HeroSection({
                   type="button"
                   aria-selected={isActive}
                   onClick={() => onChangeSearchTab(tab.id)}
-                  className={`flex items-center justify-center gap-2 py-3.5 px-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer border-b-2 ${
+                  className={`flex min-w-0 min-h-11 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[10px] leading-tight text-center sm:min-h-0 sm:flex-row sm:gap-2 sm:px-3 sm:py-3.5 sm:text-sm font-semibold transition-colors cursor-pointer border-b-2 ${
                     isActive
                       ? 'bg-white text-slate-950 border-[#A61B23]'
                       : 'text-slate-600 hover:text-slate-900 border-transparent'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Icon className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -285,8 +278,8 @@ export function HeroSection({
           </div>
 
           {/* Search Form Fields */}
-          <form onSubmit={handleSearchSubmit} className="p-5 sm:p-6">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <form onSubmit={handleSearchSubmit} className="p-3 sm:p-6">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-end">
               {/* Field 1: Blood Group */}
               <div className="md:col-span-3">
                 <label
@@ -306,7 +299,7 @@ export function HeroSection({
                     onChange={(e) =>
                       onChangeSearchBloodGroup(e.target.value as BloodGroup | 'All')
                     }
-                    className="w-full pl-9 pr-3 py-2.5 text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A61B23]/25 focus:border-[#A61B23]"
+                    className="w-full pl-9 pr-3 min-h-10 py-2 text-[13px] sm:py-2.5 sm:text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A61B23]/25 focus:border-[#A61B23]"
                   >
                     <option value="All">{t.fields.allGroups}</option>
                     {ALL_BLOOD_GROUPS.map((group) => (
@@ -338,7 +331,7 @@ export function HeroSection({
                     value={searchArea}
                     onChange={(e) => onChangeSearchArea(e.target.value)}
                     placeholder="Type area or choose..."
-                    className="w-full pl-9 pr-3 py-2.5 text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#A61B23]/25 focus:border-[#A61B23]"
+                    className="w-full pl-9 pr-3 min-h-10 py-2 text-[13px] sm:py-2.5 sm:text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#A61B23]/25 focus:border-[#A61B23]"
                   />
                   <datalist id="hero-area-options">
                     {Array.from(new Set([...DHAKA_AREAS,...donors.map(d=>d.area)])).map((area) => (
@@ -365,7 +358,7 @@ export function HeroSection({
                     id="hero-need-by"
                     value={searchNeedBy}
                     onChange={(e) => onChangeSearchNeedBy(e.target.value as NeedByOption)}
-                    className="w-full pl-9 pr-3 py-2.5 text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A61B23]/25 focus:border-[#A61B23]"
+                    className="w-full pl-9 pr-3 min-h-10 py-2 text-[13px] sm:py-2.5 sm:text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A61B23]/25 focus:border-[#A61B23]"
                   >
                     {NEED_BY_OPTIONS.map((option) => (
                       <option key={option} value={option}>
@@ -380,16 +373,16 @@ export function HeroSection({
               <div className="md:col-span-3">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 bg-[#A61B23] hover:bg-[#8A141B] text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A61B23]"
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-10 py-2 px-5 bg-[#A61B23] hover:bg-[#8A141B] text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#A61B23]"
                 >
                   <span>{t.searchButtons[activeSearchTab]}</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <ArrowRight className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
             {/* Helper Note */}
-            <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-end gap-2 text-xs text-slate-600">
+            <div className="mt-3 pt-2 border-t border-slate-100 sm:mt-4 sm:pt-3.5 flex flex-col sm:flex-row sm:items-center justify-end gap-2 text-xs text-slate-600">
               {activeSearchTab === 'find' && searchBloodGroup !== 'All' && (
                 <label className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer shrink-0">
                   <input
@@ -406,141 +399,12 @@ export function HeroSection({
             </div>
           </form>
 
-          {/* Live Search Results Drawer inside Search Card */}
-          {hasSearched && activeSearchTab === 'find' && (
-            <div
-              data-testid="donor-search-results"
-              className="border-t border-slate-200 bg-slate-50/75 p-5 sm:p-6"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div>
-                  <h3 className="text-sm font-bold text-slate-950">
-                    {matchingDonors.length}{' '}
-                    {matchingDonors.length === 1 ? 'verified donor' : 'verified donors'} ready to
-                    help
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {searchBloodGroup} · {searchArea} · {searchNeedBy}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setHasSearched(false)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-950 px-2.5 py-1.5 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                  <span>{t.closeResults}</span>
-                </button>
-              </div>
-
-              {matchingDonors.length === 0 ? (
-                <div className="bg-white rounded-xl border border-slate-200 p-6 text-center">
-                  <p className="text-sm font-semibold text-slate-900">
-                    No immediate donors found in {searchArea} for {searchBloodGroup}.
-                  </p>
-                  <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto">
-                    Try expanding Area / Thana to &ldquo;All Dhaka&rdquo;, post an urgent alert to
-                    notify nearby matching donors, or check a licensed 24/7 blood bank.
-                  </p>
-                  <div className="mt-4 flex flex-wrap justify-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => onChangeSearchArea('All Dhaka')}
-                      className="px-4 py-2 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
-                    >
-                      Search All Dhaka
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onOpenRequestModal({
-                          bloodGroup: searchBloodGroup === 'All' ? 'O-' : searchBloodGroup,
-                          area: searchArea === 'All Dhaka' ? 'Shahbagh' : searchArea,
-                          needBy: searchNeedBy,
-                        })
-                      }
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#A61B23] hover:bg-[#8A141B] rounded-lg transition-colors cursor-pointer"
-                    >
-                      Post Urgent Request
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                  {matchingDonors.map((donor) => {
-                    return (
-                      <div
-                        key={donor.id}
-                        className="bg-white rounded-xl border border-slate-200 p-4 flex items-start justify-between gap-4"
-                      >
-                        <div className="flex items-start gap-3 min-w-0">
-                          <span className="w-10 h-10 rounded-full bg-[#B91C1C] text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
-                            {donor.bloodGroup}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-sm font-bold text-slate-950 truncate">
-                              {donor.name}
-                            </p>
-                            <p className="text-xs text-slate-500 mt-0.5">
-                              {donor.area} · {donor.verified ? "Verified" : "Available"} · {donor.totalDonations} donations
-                            </p>
-                            <p className="text-xs text-slate-600 mt-1.5 leading-snug">
-                              {donor.responseNote}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="shrink-0 text-right">
-                                                      <div className="space-y-1">
-                              <button
-                                type="button"
-                                onClick={() => setPledgeDonor(donor)}
-                                className="px-3 py-1.5 text-xs font-semibold text-white bg-[#11141C] hover:bg-[#A61B23] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-                              >
-                                {t.contactDonor}
-                              </button>
-                              </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Zero-Broker Contact Pledge Confirmation */}
-              {pledgeDonor && (
-                <div className="mt-4 bg-[#FBF0F1] border border-[#EBC7CB] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-bold text-slate-950">
-                      Confirm voluntary direct contact with {pledgeDonor.name} ({pledgeDonor.bloodGroup})
-                    </p>
-                    <p className="text-xs text-slate-700 mt-0.5">
-                      QuickBlood BD is strictly free. Never pay a single taka for blood—if anyone
-                      asks for money, report them immediately.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setPledgeDonor(null)}
-                      className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 bg-white border border-slate-300 rounded-lg cursor-pointer"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => confirmRevealContact(pledgeDonor)}
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#A61B23] hover:bg-[#8A141B] rounded-lg cursor-pointer whitespace-nowrap"
-                    >
-                      I Understand — Show Number
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </section>
   );
 }
+
+
+
+

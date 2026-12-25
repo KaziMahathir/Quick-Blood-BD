@@ -10,7 +10,7 @@ export interface MatchingRequest {
   code: string;
   bloodGroup: string;
   units: number;
-  hospitalShort: string;
+  hospital: string;
   urgency: string;
 }
 
@@ -36,8 +36,9 @@ export async function getDonorDashboard(donorId: string, today = new Date()): Pr
   ]);
 
   const matchingRequests = open
+    .filter(r => r.neededBy > today && (r.kind === "broadcast" || r.responses.some(item => item.donorId === donorId && item.status === "asked")))
     .filter((r) => r.district === donor.district && r.ownerId !== donorId && canDonate(donor.bloodGroup, r.bloodGroup))
-    .map((r) => ({ code: r.code, bloodGroup: r.bloodGroup, units: r.units, hospitalShort: r.hospitalShort, urgency: r.urgency }));
+    .map((r) => ({ code: r.code, bloodGroup: r.bloodGroup, units: r.units, hospital: r.hospital, urgency: r.urgency }));
 
   return {
     donor,

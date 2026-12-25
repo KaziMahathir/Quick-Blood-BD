@@ -20,12 +20,9 @@ export function SafetyTrustSection({
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="text-[11px] font-bold tracking-[0.14em] text-[#A61B23] uppercase">
-            {t.eyebrow}
-          </p>
           <h2
             id="safety-heading"
-            className="mt-2.5 text-2xl sm:text-4xl font-semibold tracking-[-0.015em] text-slate-950"
+            className="text-[clamp(1.3rem,6vw,2.25rem)] font-semibold tracking-tight text-slate-950"
           >
             {t.headline}
           </h2>

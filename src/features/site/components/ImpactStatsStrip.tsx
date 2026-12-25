@@ -41,25 +41,25 @@ export function ImpactStatsStrip({
   return (
     <section
       aria-label="Network impact statistics"
-      className="bg-transparent pt-8 pb-12 sm:pt-10 sm:pb-14"
+      className="bg-transparent py-6 sm:py-10"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 border-y border-slate-200">
+        <div className="mx-auto grid max-w-5xl grid-cols-4 items-start gap-1 sm:gap-6">
           {stats.map((stat) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.id}
-                className="px-5 py-6 sm:px-7 sm:py-8 flex flex-col items-start justify-between gap-3"
+                className="min-w-0 flex flex-col items-center text-center"
               >
-                <span className="w-10 h-10 rounded-xl bg-[#FBF0F1] border border-[#F1D5D8] text-[#A61B23] flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4" aria-hidden="true" />
+                <span className="mb-1 flex h-5 items-center justify-center text-[#A61B23] sm:mb-2 sm:h-6">
+                  <Icon className="size-4 sm:size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 tabular-nums">
+                  <p className="font-display text-lg leading-none sm:text-3xl font-bold tracking-tight text-slate-950 tabular-nums">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-xs sm:text-sm font-medium text-slate-500">
+                  <p className="mx-auto mt-1 max-w-[70px] text-[10px] leading-[1.25] sm:mt-2 sm:max-w-none sm:text-sm font-medium text-slate-500">
                     {stat.label}
                   </p>
                 </div>

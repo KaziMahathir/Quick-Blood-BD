@@ -67,7 +67,7 @@ export function buildSeed(now: Date = new Date()) {
     {
       id: "req-o4p9", kind: "broadcast", code: "O4P9", bloodGroup: "O+", units: 1, hospital: "Square Hospital", hospitalShort: "Square Hospital",
       area: "Panthapath", district: "Dhaka", reason: "Thalassemia", ward: null, details: null, urgency: "Today",
-      neededBy: new Date(now.getTime() + 8 * 60 * MIN), createdAt: minutesAgo(40), alertedCount: 24, viewCount: 5, status: "open", closedAt: null,
+      neededBy: new Date(now.getTime() + 24 * 60 * MIN), createdAt: minutesAgo(40), alertedCount: 24, viewCount: 5, status: "open", closedAt: null,
       ownerId: "user-other-1", contactPhone: "01811111111", responses: [],
     },
     {

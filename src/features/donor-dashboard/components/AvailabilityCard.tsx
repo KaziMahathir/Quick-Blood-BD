@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
-import { useOptimistic, useTransition } from "react";
-import { Card } from "@/components/ui/Card";
+import { useOptimistic, useState, useTransition } from "react";
+
 import { Switch } from "@/components/ui/Switch";
 import { setAvailabilityAction } from "../actions/set-availability.action";
 
@@ -13,24 +13,30 @@ interface AvailabilityCardProps {
 /** Donor-controlled on/off switch. Optimistic, then confirmed by the server. */
 export function AvailabilityCard({ available, summary }: AvailabilityCardProps) {
   const [optimistic, setOptimistic] = useOptimistic(available);
-  const [, startTransition] = useTransition();
+  const [failed, setFailed] = useState(false);
+  const [pending, startTransition] = useTransition();
 
   const toggle = (next: boolean) =>
     startTransition(async () => {
       setOptimistic(next);
-      await setAvailabilityAction(next);
+      setFailed(false);
+      try {
+        setFailed(!(await setAvailabilityAction(next)).ok);
+      } catch {
+        setFailed(true);
+      }
     });
 
   return (
-    <Card className="flex flex-col gap-3">
-      <span className="type-eyebrow">Availability</span>
+    <div className="rounded-2xl border border-slate-200/80 bg-[#f8f6f8] p-4">
       <div className="flex items-center justify-between gap-3">
-        <span className="type-h3" aria-live="polite">
-          {optimistic ? "Available" : "Paused by you"}
+        <span className="text-sm font-semibold" aria-live="polite">
+          {optimistic ? "Available for donation" : "Availability paused"}
         </span>
-        <Switch checked={optimistic} onChange={toggle} label="Available for requests" />
+        <Switch checked={optimistic} disabled={pending} onChange={toggle} label="Available for donation" />
       </div>
-      <span className="type-cap">{summary}</span>
-    </Card>
+      <p className="mt-1 text-xs text-slate-600">{pending ? "Saving…" : summary}</p>
+      {failed && <p role="alert" className="mt-2 text-xs text-red-700">Couldn’t save availability. Try again.</p>}
+    </div>
   );
 }

@@ -142,3 +142,11 @@
 @utility page-intro { @apply mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base; }
 @utility page-gap { @apply mt-6 sm:mt-8; }
 html { scroll-padding-top: 7rem; }
+
+/* The supplied PNGs have a pale checkerboard baked into the white areas. */
+.brand-art {
+  display: block;
+  height: auto;
+  filter: contrast(1.2);
+  mix-blend-mode: multiply;
+}

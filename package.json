@@ -8,13 +8,16 @@
     "start": "next start -p 3003",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:seed": "node --env-file=.env.local scripts/seed-supabase.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
     "lucide-react": "^1.94.0",
     "next": "15.5.29",
     "react": "19.1.1",
     "react-dom": "19.1.1",
+    "server-only": "0.0.1",
     "zod": "4.3.5"
   },
   "devDependencies": {

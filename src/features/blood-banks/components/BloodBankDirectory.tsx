@@ -2,11 +2,8 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { cardClasses } from "@/components/ui/Card";
-import { ChoiceChips } from "@/components/ui/ChoiceChips";
-import { GroupLabel, Label, Select } from "@/components/ui/Field";
+import { SlidersHorizontal } from "lucide-react";
 import { ALL_DISTRICTS } from "@/lib/geo/bangladesh";
-import { cn } from "@/lib/cn";
 import { BLOOD_BANK_FILTERS, type BloodBank, type BloodBankFilter } from "../types";
 import { BloodBankCard } from "./BloodBankCard";
 
@@ -15,7 +12,7 @@ interface BloodBankDirectoryProps {
   banks: BloodBank[];
 }
 
-/** District (in the URL, server-filtered) + type filter (client-side) over the directory. */
+/** Top horizontal filter bar + responsive directory grid. */
 export function BloodBankDirectory({ district, banks }: BloodBankDirectoryProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -27,31 +24,71 @@ export function BloodBankDirectory({ district, banks }: BloodBankDirectoryProps)
   );
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8">
-      <aside aria-label="Directory filters" className={cn(cardClasses(), "flex flex-col gap-4")}>
-        <div>
-          <Label htmlFor="bank-district">District</Label>
-          <Select
-            id="bank-district"
-            value={district}
-            onChange={(e) => startTransition(() => router.replace(`${pathname}?district=${encodeURIComponent(e.target.value)}`, { scroll: false }))}
-          >
-            {ALL_DISTRICTS.map((d) => (
-              <option key={d}>{d}</option>
-            ))}
-          </Select>
+    <div className="space-y-6">
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-4 mb-3.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#E11D48]" aria-hidden="true" />
+            <span>Filter directory</span>
+          </div>
+          <p className="text-xs font-mono text-slate-400">
+            {visible.length} {visible.length === 1 ? "location" : "locations"} listed
+          </p>
         </div>
-        <div>
-          <GroupLabel>Type</GroupLabel>
-          <ChoiceChips options={BLOOD_BANK_FILTERS} value={filter} onChange={setFilter} label="Type" direction="column" />
+
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <div className="sm:col-span-5">
+            <select
+              id="bank-district"
+              aria-label="Filter by district"
+              value={district}
+              onChange={(e) =>
+                startTransition(() =>
+                  router.replace(`${pathname}?district=${encodeURIComponent(e.target.value)}`, { scroll: false }),
+                )
+              }
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#A61B23]/20 focus:border-[#A61B23] cursor-pointer"
+            >
+              {ALL_DISTRICTS.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="sm:col-span-7 flex flex-wrap gap-2">
+            {BLOOD_BANK_FILTERS.map((item) => {
+              const active = filter === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setFilter(item)}
+                  aria-pressed={active}
+                  className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? "bg-[#0F172A] border-[#0F172A] text-white"
+                      : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
+                  }`}
+                >
+                  {item}
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <p className="type-cap">Listings are examples for the prototype. Replace with the verified directory before launch.</p>
-      </aside>
+      </div>
+
       <div aria-busy={pending}>
         {visible.length === 0 ? (
-          <p className="py-6 text-ink-muted">No listings for {district} yet. Try a nearby district.</p>
+          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p className="text-sm font-medium text-slate-600">
+              No listings for {district} yet. Try a nearby district.
+            </p>
+          </div>
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((bank) => (
               <li key={bank.id}>
                 <BloodBankCard bank={bank} />

@@ -20,7 +20,7 @@ export async function createRequestAction(_prev: FormState, formData: FormData):
     return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: fieldErrorsFrom(parsed.error) };
   }
 
-  const user = await getCurrentUser();
+  const user = await getCurrentUser(true);
   const request = await createBloodRequest(parsed.data, user.id);
   redirect(routes.requestPage(request.code));
 }

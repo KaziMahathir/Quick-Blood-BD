@@ -1,67 +1,43 @@
-import { Avatar, initialsOf } from "@/components/ui/Avatar";
-import { Card } from "@/components/ui/Card";
+﻿import { UserRound } from "lucide-react";
 import { Chip } from "@/components/ui/Chip";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { cn } from "@/lib/cn";
 import { confirmedCount, fillProgress, RESPONSE_STATUS } from "../lib/request-display";
 import type { PublicBloodRequest } from "../types";
+import { donorRepository } from "@/server/repositories/donor.repository";
 
-const ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth"];
-
-/** Donor slots for a request: confirmed donors, then dashed "waiting" slots for the rest. */
-export function RequestDonorList({ request }: { request: PublicBloodRequest }) {
+export async function RequestDonorList({ request }: { request: PublicBloodRequest }) {
   const confirmed = Math.min(confirmedCount(request.responses), request.units);
-  const open = request.status === "open";
-  const waitingSlots = open ? Math.max(0, request.units - request.responses.length) : 0;
+  const donors = await Promise.all(request.responses.map(response => donorRepository.findById(response.donorId)));
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <h2 className="type-h3">Donors</h2>
-        <span className="type-cap">
-          {open
-            ? `${confirmed} of ${request.units} confirmed`
-            : request.status === "fulfilled"
-              ? "Need met · request closed"
-              : "Request cancelled"}
+    <div>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-base font-bold">Donors</h2>
+        <span className="text-xs font-medium text-slate-600">
+          {confirmed} of {request.units} confirmed
         </span>
       </div>
-      <ProgressBar value={fillProgress(request)} label="Donors confirmed" />
-      <ul className="flex flex-col gap-3">
-        {request.responses.map((response) => {
-          const status = RESPONSE_STATUS[response.status];
-          return (
-            <li key={response.donorId}>
-              <Card className="flex items-center gap-3">
-                <Avatar text={initialsOf(response.donorName)} />
-                <div className="flex flex-1 flex-col">
-                  <span className="type-title">{response.donorName}</span>
-                  <span className="type-cap">
-                    {response.bloodGroup} · {response.distanceKm} km away
-                  </span>
+      <ProgressBar value={fillProgress(request)} label="Donors confirmed" className="mt-3" />
+      {request.responses.length === 0 ? (
+        <p className="mt-4 text-sm text-slate-600">No donors have responded yet.</p>
+      ) : (
+        <ul className="mt-3 divide-y divide-slate-100">
+          {request.responses.map((response, index) => {
+            const status = RESPONSE_STATUS[response.status];
+            return (
+              <li key={response.donorId} className="flex items-center gap-3 py-3">
+                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f4e7ea] text-[#A61B23]"><UserRound size={20} strokeWidth={1.7} /></span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold">{donors[index]?.name ?? response.donorName}</p>
+                  <p className="text-xs text-slate-600">{response.bloodGroup} · {response.distanceKm} km away</p>
                 </div>
-                <Chip tone={status.tone} dot>
-                  {status.label}
-                </Chip>
-              </Card>
-            </li>
-          );
-        })}
-        {Array.from({ length: waitingSlots }, (_, i) => (
-          <li key={`waiting-${i}`}>
-            <Card className={cn("flex items-center gap-3 border-dashed !shadow-none")}>
-              <Avatar text="?" muted />
-              <div className="flex flex-1 flex-col">
-                <span className="type-title">{ORDINALS[request.responses.length + i] ?? "Next"} donor</span>
-                <span className="type-cap">
-                  {request.viewCount} donor{request.viewCount === 1 ? "" : "s"} viewed this request
-                </span>
-              </div>
-              <Chip tone="pending">Waiting</Chip>
-            </Card>
-          </li>
-        ))}
-      </ul>
+                <Chip tone={status.tone} dot>{status.label}</Chip>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
+

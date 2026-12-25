@@ -27,10 +27,10 @@ export function SharePanel({ url, message }: SharePanelProps) {
   const shareButton = buttonClasses({ variant: "secondary" }) + " !px-0";
 
   return (
-    <div className="flex flex-col gap-3 rounded-[24px] border border-line bg-raised p-5 shadow-raised sm:p-7">
-      <p className="type-h3">Share to reach more people</p>
-      <p className="type-small text-ink-muted">The link shows the details, never your phone number.</p>
-      <div className="grid grid-cols-3 gap-2">
+    <section aria-label="Share request" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
+      <h2 className="text-base font-bold">Share this request</h2>
+      <p className="mt-1 text-sm text-slate-600">Send the link to someone who can help.</p>
+      <div className="mt-4 grid grid-cols-3 gap-2">
         <a href={facebook} target="_blank" rel="noopener noreferrer" className={shareButton}>
           Facebook
         </a>
@@ -45,6 +45,6 @@ export function SharePanel({ url, message }: SharePanelProps) {
         {copied === "copied" && <Chip tone="ok">✓ Link copied</Chip>}
         {copied === "failed" && <span className="type-cap">Copy failed. The link is {url}</span>}
       </div>
-    </div>
+    </section>
   );
 }

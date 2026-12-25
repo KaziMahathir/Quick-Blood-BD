@@ -18,6 +18,7 @@ export interface Donor {
   available: boolean;
   usuallyFree: string;
   travelKm: number;
+  profileSteps?: string[];
   /** Median minutes to answer a request, once we have a few answers. */
   replyMinutes?: number;
   /** When the phone number was confirmed with a one-time code. */

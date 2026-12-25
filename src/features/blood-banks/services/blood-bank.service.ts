@@ -14,6 +14,3 @@ export async function findBloodSources(district: string): Promise<{ licensed: Bl
   };
 }
 
-export function directionsUrl(bank: Pick<BloodBank, "name" | "address">): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${bank.name}, ${bank.address}`)}`;
-}

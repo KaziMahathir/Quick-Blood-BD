@@ -1,105 +1,221 @@
-import { Container } from "@/components/layout/Container";
+"use client";
+
+import { useState } from "react";
+import { CheckCircle2, Circle } from "lucide-react";
+import {
+  BANGLADESH_DIVISIONS,
+  BANGLADESH_VIEWBOX,
+  type BangladeshDivisionShape,
+} from "../data/bangladesh-map-paths";
 
 const PHASES = [
   {
-    marker: "/home/map/marker-live.svg",
-    title: "Phase 1 · Dhaka division",
-    body: "Pilot in Dhaka, Gazipur, Narayanganj, Tangail and Faridpur, where hospital demand and Facebook requests are highest.",
+    id: "phase-1",
+    title: "Phase 1 · Dhaka Metro (Live now)",
+    description:
+      "Every major hospital corridor covered — Dhaka Medical, PG Hospital, Evercare, Square, United, Apollo, and Uttara.",
+    stats: "1,200+ active donors · 18 min avg response",
+    regions: ["Dhaka"],
   },
   {
-    marker: "/home/map/marker-phase2.svg",
-    title: "Phase 2 · All 8 divisional cities",
-    body: "Chattogram, Rajshahi, Khulna, Sylhet, Barishal, Rangpur and Mymensingh, each with its licensed blood banks listed.",
+    id: "phase-2",
+    title: "Phase 2 · Divisional Cities",
+    description:
+      "Expanding verified university blood clubs and volunteer networks across Chattogram, Sylhet, and Rajshahi.",
+    stats: "Chattogram, Sylhet & Rajshahi · Onboarding",
+    regions: ["Chattogram", "Sylhet", "Rajshahi"],
   },
   {
-    marker: "/home/map/marker-phase3.svg",
-    title: "Phase 3 · District towns",
-    body: "Then district hospitals, starting where rare-group requests most often go unmet.",
+    id: "phase-3",
+    title: "Phase 3 · All 64 Districts",
+    description:
+      "Connecting district Sadar hospitals and local donor circles across Khulna, Barishal, Rangpur, and Mymensingh.",
+    stats: "Nationwide coverage · Community led",
+    regions: ["Khulna", "Barishal", "Rangpur", "Mymensingh"],
   },
 ];
 
-/**
- * Division shapes from the Figma map, positioned as percentages of the 483.84 × 679.32 map box.
- * `bleed` is the SVG's stroke overflow beyond its box (top/right/bottom/left = vertical/horizontal).
- * `dot` and `label` are the city marker and name, also as box percentages (top, right, bottom, left).
- */
-const DIVISIONS: Array<{ name: string; file: string; box: string; bleed: [number, number]; dot?: string; label?: string }> = [
-  { name: "Barishal", file: "barishal", box: "59.68% 36.42% 20.46% 39.7%", bleed: [0.74, 0.87], dot: "69.77% 52.33% 28.98% 45.83%", label: "66.88% 47.76% 30.77% 41.08%" },
-  { name: "Chattogram", file: "chattogram", box: "40.59% 0% 2.23% 54.73%", bleed: [0.26, 0.46], dot: "63.31% 19.17% 35.44% 79%", label: "60.42% 12.09% 37.22% 71.58%" },
-  { name: "Dhaka", file: "dhaka", box: "31.82% 30.7% 36.98% 26.43%", bleed: [0.47, 0.48] },
-  { name: "Khulna", file: "khulna", box: "41.49% 58.02% 17.89% 11.47%", bleed: [0.36, 0.68], dot: "62.44% 71.23% 36.31% 26.93%", label: "59.55% 67.7% 38.1% 22.79%" },
-  { name: "Mymensingh", file: "mymensingh", box: "22.18% 30.65% 60% 35.13%", bleed: [0.83, 0.6], dot: "31.39% 47.72% 67.36% 50.45%", label: "28.5% 39.86% 69.15% 42.37%" },
-  { name: "Rajshahi", file: "rajshahi", box: "24.09% 61.52% 51.68% 0%", bleed: [0.61, 0.54], dot: "33.79% 79.2% 64.96% 18.97%", label: "30.89% 74.46% 66.75% 13.97%" },
-  { name: "Rangpur", file: "rangpur", box: "2.21% 60.13% 71.99% 1.22%", bleed: [0.57, 0.53], dot: "12.1% 77.38% 86.66% 20.78%", label: "9.2% 72.64% 88.44% 15.78%" },
-  { name: "Sylhet", file: "sylhet", box: "24.99% 4.3% 55.37% 63.08%", bleed: [0.75, 0.63], dot: "33.97% 21.45% 64.78% 76.72%", label: "31.08% 18.19% 66.57% 73.13%" },
-];
-
-function BangladeshCoverage() {
-  return (
-    // Stage is 872 × 720 in the design; everything inside is placed in percentages of it.
-    <div className="relative aspect-[872/720] w-full max-w-[872px]" role="img" aria-label="Map of Bangladesh's eight divisions. Dhaka division is live first.">
-      <div className="absolute top-[2.78%] left-[22.32%] h-[94.35%] w-[55.49%]">
-        {DIVISIONS.map((division) => (
-          <div key={division.name}>
-            <div className="absolute" style={{ inset: division.box }}>
-              <div className="absolute" style={{ inset: `-${division.bleed[0]}% -${division.bleed[1]}%` }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/home/map/${division.file}.svg`} alt="" className="block size-full max-w-none" />
-              </div>
-            </div>
-            {division.dot && (
-              <div className="absolute" style={{ inset: division.dot }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/home/map/dot-a.svg" alt="" className="absolute inset-0 block size-full" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/home/map/dot-b.svg" alt="" className="absolute inset-0 block size-full" />
-              </div>
-            )}
-            {division.label && (
-              <p className="absolute flex justify-center text-center text-[9px] font-bold whitespace-nowrap text-ink-muted sm:text-[13.4px]" style={{ inset: division.label }}>
-                {division.name}
-              </p>
-            )}
-          </div>
-        ))}
-      </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/home/map/marker-dhaka.svg" alt="" className="absolute top-[42.5%] left-[45.41%] w-[6.42%]" />
-      <span className="absolute top-[51.39%] left-[42.09%] rounded-md bg-ink px-2.5 py-1.5 text-[10px] font-semibold whitespace-nowrap text-white sm:text-xs">
-        Dhaka · live first
-      </span>
-    </div>
-  );
+function phaseIdForDivision(divisionId: BangladeshDivisionShape["id"]): string {
+  if (divisionId === "Dhaka") return "phase-1";
+  if (divisionId === "Chattogram" || divisionId === "Sylhet" || divisionId === "Rajshahi") {
+    return "phase-2";
+  }
+  return "phase-3";
 }
 
 export function CoverageMap() {
+  const [selectedPhaseId, setSelectedPhaseId] = useState<string>("phase-1");
+  const activePhase = PHASES.find((phase) => phase.id === selectedPhaseId) ?? PHASES[0]!;
+
+  const isRegionHighlighted = (regionName: string) =>
+    activePhase.regions.includes(regionName);
+
   return (
-    <section aria-labelledby="coverage" className="bg-white">
-      <Container className="flex flex-col items-center gap-6 py-20 lg:flex-row lg:py-[120px] lg:pr-[43px] lg:pl-[77px]">
-        <div className="flex w-full flex-col gap-10 lg:w-[424px] lg:shrink-0">
-          <div className="flex flex-col gap-4">
-            <p className="text-xs font-semibold tracking-[0.08em] text-ink-muted">WHERE WE WORK</p>
-            <h2 id="coverage" className="font-display text-[32px] leading-9 font-semibold tracking-[-0.02em] text-ink lg:text-[40px] lg:leading-[44px]">
-              Starting in Dhaka. Growing district by district.
+    <section
+      aria-labelledby="coverage-heading"
+      className="bg-white py-16 sm:py-24 border-t border-slate-100"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Column: Phases Copy */}
+          <div className="lg:col-span-5">
+            <p className="text-[11px] font-bold tracking-[0.14em] text-[#A61B23] uppercase">
+              WHERE WE OPERATE
+            </p>
+            <h2
+              id="coverage-heading"
+              className="font-display mt-2.5 text-3xl sm:text-4xl font-semibold tracking-[-0.015em] text-slate-950 leading-[1.16]"
+            >
+              Starting in Dhaka, expanding nationwide
             </h2>
+
+            <div className="mt-8 space-y-3" role="radiogroup" aria-label="Coverage rollout phases">
+              {PHASES.map((phase) => {
+                const isSelected = phase.id === selectedPhaseId;
+                const isPhase1 = phase.id === "phase-1";
+
+                return (
+                  <button
+                    key={phase.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => setSelectedPhaseId(phase.id)}
+                    className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A61B23] ${
+                      isSelected
+                        ? "bg-[#FBF8F8] border-[#E8C5C8] shadow-xs"
+                        : "bg-white border-transparent hover:bg-slate-50 hover:border-slate-200"
+                    }`}
+                  >
+                    <span className="mt-0.5 shrink-0">
+                      {isPhase1 ? (
+                        <CheckCircle2 className="w-5 h-5 text-[#A61B23]" aria-hidden="true" />
+                      ) : (
+                        <Circle
+                          className={`w-5 h-5 ${
+                            isSelected ? "text-[#A61B23]" : "text-slate-300"
+                          }`}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </span>
+                    <div>
+                      <h3 className="text-sm sm:text-[15px] font-bold text-slate-950">
+                        {phase.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+                        {phase.description}
+                      </p>
+                      {isSelected && (
+                        <p className="mt-2 text-xs font-medium text-[#A61B23]">{phase.stats}</p>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <ol className="flex flex-col gap-10">
-            {PHASES.map((phase) => (
-              <li key={phase.title} className="flex items-start gap-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={phase.marker} alt="" width={24} height={24} className="shrink-0" />
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="font-display text-[22px] leading-7 font-bold tracking-[-0.01em] text-ink">{phase.title}</h3>
-                  <p className="max-w-[384px] text-base leading-6 text-ink-muted">{phase.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+
+          {/* Right Column: High-Resolution Vector Bangladesh Map */}
+          <div className="lg:col-span-7 flex flex-col items-center">
+            <div className="w-full max-w-[560px]">
+              <svg
+                viewBox={BANGLADESH_VIEWBOX}
+                className="w-full h-auto max-h-[620px] drop-shadow-[0_12px_28px_rgba(15,23,42,0.06)] select-none"
+                role="img"
+                aria-label="High-resolution map of Bangladesh showing Dhaka Division live first and all eight divisions"
+              >
+                <defs>
+                  <filter id="dhaka-pin-shadow" x="-30%" y="-30%" width="160%" height="170%">
+                    <feDropShadow
+                      dx="0"
+                      dy="4"
+                      stdDeviation="4"
+                      floodColor="#0F172A"
+                      floodOpacity="0.18"
+                    />
+                  </filter>
+                </defs>
+
+                {/* All 8 Bangladesh Division Polygons */}
+                <g stroke="#FFFFFF" strokeWidth="1.05" strokeLinejoin="round" strokeLinecap="round">
+                  {BANGLADESH_DIVISIONS.map((division) => {
+                    const isDhaka = division.id === "Dhaka";
+                    const highlighted = isRegionHighlighted(division.id);
+
+                    const fillColor = isDhaka
+                      ? "#F7CDD4"
+                      : highlighted
+                        ? "#F2D7DC"
+                        : "#EEF1F4";
+
+                    return (
+                      <g
+                        key={division.id}
+                        onClick={() => setSelectedPhaseId(phaseIdForDivision(division.id))}
+                        className="cursor-pointer group"
+                      >
+                        <title>{division.enName}</title>
+                        {division.paths.map((d, idx) => (
+                          <path
+                            key={`${division.id}-${idx}`}
+                            d={d}
+                            fill={fillColor}
+                            className="transition-colors duration-200 hover:brightness-[0.97]"
+                          />
+                        ))}
+                      </g>
+                    );
+                  })}
+                </g>
+
+                {/* Division Labels */}
+                <g className="pointer-events-none select-none font-sans">
+                  {BANGLADESH_DIVISIONS.filter((d) => d.id !== "Dhaka").map((division) => {
+                    const highlighted = isRegionHighlighted(division.id);
+                    return (
+                      <text
+                        key={`label-${division.id}`}
+                        x={division.labelX}
+                        y={division.labelY}
+                        textAnchor="middle"
+                        fontSize="12"
+                        fontWeight="600"
+                        fill={highlighted ? "#9F1239" : "#64748B"}
+                      >
+                        {division.id}
+                      </text>
+                    );
+                  })}
+                </g>
+
+                {/* Dhaka Live Pin */}
+                <g filter="url(#dhaka-pin-shadow)" className="pointer-events-none">
+                  <rect
+                    x="182"
+                    y="305"
+                    width="136"
+                    height="30"
+                    rx="15"
+                    fill="#A61B23"
+                  />
+                  <circle cx="198" cy="320" r="4" fill="#FFFFFF" />
+                  <text
+                    x="255"
+                    y="324"
+                    textAnchor="middle"
+                    fontSize="11.5"
+                    fontWeight="600"
+                    fill="#FFFFFF"
+                  >
+                    Dhaka · live first
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </div>
         </div>
-        <div className="flex w-full justify-center lg:flex-1">
-          <BangladeshCoverage />
-        </div>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import type { Language } from '../data/copy';
 
@@ -73,20 +73,13 @@ export function FaqSection({ language }: FaqSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Intro */}
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FBF0F1] border border-[#F1D5D8] text-[#A61B23] text-xs font-semibold tracking-wide uppercase">
-              {isBn ? 'সাধারণ প্রশ্ন' : 'FAQ'}
-            </span>
             <h2
               id="faq-heading"
-              className="font-display mt-3.5 text-2xl sm:text-4xl font-semibold tracking-[-0.015em] text-slate-950"
+              className="font-display text-[clamp(1.3rem,6vw,2.25rem)] font-semibold tracking-[-0.015em] text-slate-950"
             >
-              {isBn ? 'সচরাচর জিজ্ঞাসা' : 'Questions, answered'}
+              {isBn ? 'প্রশ্ন আছে? আমরা সাহায্য করি' : 'Questions? We can help'}
             </h2>
-            <p className="mt-2.5 text-[11.5px] sm:text-base text-slate-700 leading-relaxed max-w-sm">
-              {isBn
-                ? 'রক্তদান এবং রক্তদাতা খোঁজার বিষয়ে আপনার প্রয়োজনীয় সব তথ্য।'
-                : 'Everything you need to know about donating and finding blood.'}
-            </p>
+
           </div>
 
           {/* Right Accordion */}
@@ -133,3 +126,5 @@ export function FaqSection({ language }: FaqSectionProps) {
     </section>
   );
 }
+
+

@@ -359,7 +359,7 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
     },
     safety: {
       eyebrow: 'YOUR SAFETY',
-      headline: 'Safe for donors. Safe for families.',
+      headline: 'Helping each other safely',
       cards: [
         {
           title: 'Zero-Money Rule',
@@ -413,7 +413,7 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
         zeroBrokerPolicy: 'Zero-Money Rule',
       },
       disclaimer:
-        'QuickBlood BD is a voluntary donor directory, not a medical facility. Always verify blood screening at a licensed hospital or blood bank.',
+        'We help you find blood donors. Before using any blood, ask a hospital to check that it is safe.',
       copyright: '© 2026 QuickBlood BD. All rights reserved.',
     },
   },
@@ -617,7 +617,7 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
     },
     safety: {
       eyebrow: 'আপনার নিরাপত্তা',
-      headline: 'ডোনার ও রোগী—সবার জন্যই নিরাপদ।',
+      headline: 'নিরাপদে একে অন্যকে সাহায্য করি',
       cards: [
         {
           title: 'টাকার লেনদেন নিষিদ্ধ',
@@ -672,7 +672,7 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
         zeroBrokerPolicy: 'টাকার লেনদেন নিষিদ্ধ',
       },
       disclaimer:
-        'QuickBlood BD একটি স্বেচ্ছাসেবী রক্তদাতা ডিরেক্টরি, কোনো চিকিৎসা প্রতিষ্ঠান নয়। রক্ত গ্রহণের আগে অবশ্যই অনুমোদিত হাসপাতাল বা ব্লাড ব্যাংকে স্ক্রিনিং যাচাই করুন।',
+        'আমরা রক্তদাতা খুঁজে পেতে সাহায্য করি। রক্ত নেওয়ার আগে হাসপাতালে পরীক্ষা করে নিন।',
       copyright: '© ২০২৬ QuickBlood BD। সর্বস্বত্ব সংরক্ষিত।',
     },
   },

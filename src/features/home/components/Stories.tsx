@@ -1,106 +1,157 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
-import { Container } from "@/components/layout/Container";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { routes } from "@/config/site";
-import { cn } from "@/lib/cn";
 
-type Kind = "family" | "donor" | "bank";
+type StoryFilter = "All" | "Recipients" | "Donors" | "Emergencies";
 
-const FILTERS: Array<{ value: Kind | "all"; label: string }> = [
-  { value: "all", label: "All stories" },
-  { value: "family", label: "Patient families" },
-  { value: "donor", label: "Donors" },
-  { value: "bank", label: "Blood banks" },
+const STORIES = [
+  {
+    id: "story-uttara",
+    category: "Recipients" as const,
+    tagLabel: "Recipient Family",
+    location: "Uttara, Dhaka",
+    title: "Found two O− donors in 22 minutes at midnight",
+    excerpt:
+      "When my father needed urgent surgery in Uttara, we posted a request and connected directly with two nearby university donors without paying a single taka.",
+    image: "/images/story_family_uttara_1797445576830.jpg",
+    imageAlt: "Family waiting outside hospital in Dhaka",
+  },
+  {
+    id: "story-emergency",
+    category: "Emergencies" as const,
+    tagLabel: "Emergency Ward",
+    location: "Shahbagh, Dhaka",
+    title: "Coordinated 3 bags of B+ for dengue care at DMCH",
+    excerpt:
+      "Compatibility matching helped us locate verified donors within 4 km of Dhaka Medical College Hospital before morning rounds.",
+    image: "/images/story_emergency_hospital_1797445577850.jpg",
+    imageAlt: "Doctors and hospital corridor during emergency care",
+  },
+  {
+    id: "story-student",
+    category: "Donors" as const,
+    tagLabel: "Regular Donor",
+    location: "Dhanmondi, Dhaka",
+    title: "Donated 6 times safely with 90-day reminders",
+    excerpt:
+      "I keep my availability toggled on when I am free between classes. Knowing my number stays private until someone genuinely needs help gives me peace of mind.",
+    image: "/images/story_student_donor_1797445578822.jpg",
+    imageAlt: "University student blood donor smiling",
+  },
 ];
 
-const STORIES: Array<{ kind: Kind; tag: string; who: string; title: string; quote: string; photo: string }> = [
-  {
-    kind: "family",
-    tag: "Patient family",
-    who: "Rafi · Dhaka",
-    title: "Found a B− donor in 40 minutes",
-    quote: "“I stopped calling numbers from Facebook. One donor said yes and we met at the ward.”",
-    photo: "/home/story-family.jpg",
-  },
-  {
-    kind: "donor",
-    tag: "Donor",
-    who: "Nadia · Dhaka",
-    title: "Donated 3 times this year",
-    quote: "“I only get alerts I can actually answer. Nobody has my number unless I say yes.”",
-    photo: "/home/story-donor.jpg",
-  },
-  {
-    kind: "bank",
-    tag: "Blood bank",
-    who: "Hasan · Rajshahi",
-    title: "Second bag through a blood bank",
-    quote: "“No donor was nearby, so it showed us the licensed bank. We didn't waste the night.”",
-    photo: "/home/story-bank.jpg",
-  },
-];
+const FILTERS: StoryFilter[] = ["All", "Recipients", "Donors", "Emergencies"];
 
 export function Stories() {
-  const [filter, setFilter] = useState<Kind | "all">("all");
-  const shown = STORIES.filter((story) => filter === "all" || story.kind === filter);
+  const [activeFilter, setActiveFilter] = useState<StoryFilter>("All");
+
+  const visibleStories =
+    activeFilter === "All"
+      ? STORIES
+      : STORIES.filter((story) => story.category === activeFilter);
 
   return (
-    <section aria-labelledby="stories" className="bg-white">
-      <Container className="flex flex-col items-center gap-10 py-20 lg:py-[120px]">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <p className="text-xs leading-4 font-semibold tracking-[0.08em] text-brand">STORIES</p>
-          <h2 id="stories" className="max-w-[760px] font-display text-4xl leading-[44px] font-semibold tracking-[-0.02em] text-ink lg:text-5xl lg:leading-[52px]">
-            Every request is a family, not a ticket
+    <section
+      id="stories"
+      aria-labelledby="stories-heading"
+      className="bg-white py-16 sm:py-24 border-t border-slate-100"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-[#A61B23] uppercase">
+            COMMUNITY STORIES
+          </p>
+          <h2
+            id="stories-heading"
+            className="font-display mt-2.5 text-3xl sm:text-4xl font-semibold tracking-[-0.015em] text-slate-950"
+          >
+            Real families, real donors
           </h2>
-          <p className="text-lg text-ink-muted">Real moments from families and donors who found each other through Quick Blood.</p>
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+            How communities across Bangladesh help each other in critical moments.
+          </p>
+
+          {/* Interactive Filter Controls */}
+          <div
+            role="tablist"
+            aria-label="Filter community stories"
+            className="mt-7 inline-flex flex-wrap items-center justify-center gap-2"
+          >
+            {FILTERS.map((filter) => {
+              const isActive = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(filter)}
+                  className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                    isActive
+                      ? "bg-[#A61B23] text-white"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-950"
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <div role="group" aria-label="Filter stories" className="flex flex-wrap justify-center gap-2">
-          {FILTERS.map((chip) => (
-            <button
-              key={chip.value}
-              type="button"
-              aria-pressed={filter === chip.value}
-              onClick={() => setFilter(chip.value)}
-              className={cn(
-                "flex h-10 items-center rounded-sm px-4 text-sm font-semibold",
-                filter === chip.value ? "bg-brand text-white" : "bg-subtle text-ink hover:bg-line",
-              )}
+
+        {/* 3-Card Editorial Story Row */}
+        <div
+          className={`mt-11 grid grid-cols-1 gap-6 ${
+            visibleStories.length === 1
+              ? "max-w-md mx-auto"
+              : visibleStories.length === 2
+                ? "md:grid-cols-2 max-w-4xl mx-auto"
+                : "md:grid-cols-3"
+          }`}
+        >
+          {visibleStories.map((story) => (
+            <article
+              key={story.id}
+              className="bg-[#F7F8FA] rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col hover:border-slate-300 transition-colors"
             >
-              {chip.label}
-            </button>
-          ))}
-        </div>
-        <div className="h-px w-full bg-line" />
-        <ul className="grid w-full gap-6 md:grid-cols-3">
-          {shown.map((story) => (
-            <li key={story.title} className="flex flex-col rounded-xl border border-line bg-white p-3 shadow-[0_2px_4px_rgba(23,33,41,0.04)]">
-              <div className="relative h-60 overflow-hidden rounded-sm">
-                <Image src={story.photo} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+              <div className="aspect-[4/3] w-full bg-slate-200 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={story.image}
+                  alt={story.imageAlt}
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <div className="flex flex-1 flex-col gap-4 px-2 pt-5 pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="rounded bg-brand-soft px-2 py-1 text-xs font-semibold text-brand">{story.tag}</span>
-                  <span className="text-sm leading-4 text-ink-muted">{story.who}</span>
+
+              <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+                  <span className="font-semibold text-[#A61B23]">{story.tagLabel}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{story.location}</span>
                 </div>
-                <div className="flex flex-1 flex-col gap-2">
-                  <h3 className="font-display text-xl leading-7 font-semibold tracking-[-0.01em] text-ink">{story.title}</h3>
-                  <p className="text-base leading-6 text-ink-muted">{story.quote}</p>
-                </div>
-                <div className="h-px w-full bg-[#eef1f3]" />
-                <Link href={routes.about} className="flex items-center gap-2 font-semibold hover:underline">
-                  <span className="text-sm text-ink">Read story</span>
-                  <span className="text-base text-brand" aria-hidden="true">
-                    →
-                  </span>
+
+                <h3 className="mt-2.5 text-lg font-bold text-slate-950 tracking-tight leading-snug">
+                  {story.title}
+                </h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+                  {story.excerpt}
+                </p>
+
+                <Link
+                  href={routes.donate}
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#A61B23] hover:text-[#7F1D1D] transition-colors self-start"
+                >
+                  <span>Join as a donor</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
-            </li>
+            </article>
           ))}
-        </ul>
-      </Container>
+        </div>
+      </div>
     </section>
   );
 }

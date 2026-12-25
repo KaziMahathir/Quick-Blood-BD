@@ -9,10 +9,10 @@ export interface ContactMessage {
   createdAt: Date;
 }
 
-type Store = ReturnType<typeof buildSeed> & { contactMessages: ContactMessage[]; version: number };
+type Store = ReturnType<typeof buildSeed> & { hiddenPhones?: Set<string>; contactMessages: ContactMessage[]; version: number };
 
 /** Bump when the seed's shape changes, so a running dev server rebuilds its store instead of serving stale data. */
-const STORE_VERSION = 2;
+const STORE_VERSION = 3;
 
 const globalForStore = globalThis as unknown as { __quickBloodStore?: Store };
 
@@ -22,6 +22,14 @@ const globalForStore = globalThis as unknown as { __quickBloodStore?: Store };
  * import it — swap those for database queries and nothing else needs to change.
  */
 export function getStore(): Store {
+  if (globalForStore.__quickBloodStore?.version === 2) {
+    const store = globalForStore.__quickBloodStore;
+    const demoRequest = store.requests.find((request) => request.id === "req-o4p9");
+    if (demoRequest?.status === "open") {
+      demoRequest.neededBy = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    }
+    store.version = STORE_VERSION;
+  }
   if (globalForStore.__quickBloodStore?.version !== STORE_VERSION) {
     globalForStore.__quickBloodStore = { ...buildSeed(), contactMessages: [], version: STORE_VERSION };
   }
