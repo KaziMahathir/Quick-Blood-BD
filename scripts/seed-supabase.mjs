@@ -5,8 +5,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { buildSeed } from "../src/server/db/seed.ts";
 
-const url = process.env.SUPABASE_URL;
-const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
+const url = process.env.SUPABASE_URL?.trim();
+const key = process.env.SUPABASE_SECRET_KEY?.trim() || process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 if (!url || !key) {
   console.error("Set SUPABASE_URL and SUPABASE_SECRET_KEY in .env.local first.");
   process.exit(1);
@@ -44,6 +44,7 @@ const tables = {
 
 const conflictKey = { donor_phones: "donor_id" };
 for (const [table, rows] of Object.entries(tables)) {
+  if (rows.length === 0) continue;
   const { error } = await supabase.from(table).upsert(rows, { onConflict: conflictKey[table] ?? "id" });
   if (error) {
     console.error(`✗ ${table}: ${error.message}`);

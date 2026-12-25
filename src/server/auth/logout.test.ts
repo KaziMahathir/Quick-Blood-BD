@@ -58,3 +58,9 @@ it("logs out, redirects home and invalidates the previous demo session", async (
     jar.clear();
   }
 });
+
+it("clears both donor cookies even after the access cookie expires", async () => {
+  jar.set("qb-donor-refresh", "old");
+  await expect(logout()).rejects.toThrow("redirect /");
+  expect(jar.size).toBe(0);
+});

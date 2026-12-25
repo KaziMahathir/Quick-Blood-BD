@@ -1,3 +1,5 @@
+import { vi } from "vitest";
+vi.mock("@/server/db/seed", () => import("@/server/db/seed.fixture"));
 import { expect, it } from "vitest";
 import { donorRepository } from "@/server/repositories/donor.repository";
 import { donorContactRepository } from "@/server/repositories/donor-contact.repository";

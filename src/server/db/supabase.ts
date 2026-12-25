@@ -1,12 +1,11 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const url = process.env.SUPABASE_URL;
-const secretKey = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
+const url = process.env.SUPABASE_URL?.trim();
+const secretKey = process.env.SUPABASE_SECRET_KEY?.trim() || process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
 /**
- * True when Supabase credentials are set. Without them the repositories fall back to the
- * in-memory store, so local dev and tests run with no database.
+ * True when Supabase credentials are set. Only development and tests can use the memory store.
  */
 export const isSupabaseConfigured = Boolean(url && secretKey);
 

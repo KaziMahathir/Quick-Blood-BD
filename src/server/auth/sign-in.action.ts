@@ -33,7 +33,7 @@ export async function signInDonor(_state: FormState, form: FormData): Promise<Fo
 
   const id = data.user.id;
   try {
-    const registeredName = data.user.user_metadata.donor?.name;
+    // Signup metadata initializes a missing profile only. Later edits belong to the database.
     if (!(await donorRepository.findById(id))) {
       const profile = donorRegistrationSchema.omit({ phone: true }).safeParse(data.user.user_metadata.donor);
       if (!profile.success) return fail("This account has no donor registration.");
@@ -43,9 +43,6 @@ export async function signInDonor(_state: FormState, form: FormData): Promise<Fo
         if (!(await donorRepository.findById(id))) throw error;
       }
     }
-    if (typeof registeredName === "string" && registeredName.trim().length >= 2) {
-      await donorRepository.update(id, { name: registeredName.trim() });
-    }
     const mobile = donorRegistrationSchema.shape.phone.safeParse(data.user.user_metadata.donor?.phone);
     if (mobile.success && !(await donorContactRepository.privateContact(id))) {
       await donorContactRepository.setPhone(id, mobile.data);
@@ -53,6 +50,6 @@ export async function signInDonor(_state: FormState, form: FormData): Promise<Fo
   } catch {
     return fail("We could not load your donor profile. Please try again.");
   }
-  await setDonorSession(data.session.access_token, data.session.expires_in);
+  await setDonorSession(data.session);
   redirect(destination);
 }

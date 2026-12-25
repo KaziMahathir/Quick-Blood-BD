@@ -1,4 +1,6 @@
-﻿import { beforeEach, expect, it } from "vitest";
+﻿import { vi } from "vitest";
+vi.mock("@/server/db/seed", () => import("@/server/db/seed.fixture"));
+import { beforeEach, expect, it } from "vitest";
 import { bloodRequestRepository } from "@/server/repositories/blood-request.repository";
 import { donorRepository } from "@/server/repositories/donor.repository";
 import { confirmBroadcastDonation } from "./confirm-donation.service";

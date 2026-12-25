@@ -1,3 +1,5 @@
+import { vi } from "vitest";
+vi.mock("@/server/db/seed", () => import("@/server/db/seed.fixture"));
 import { beforeEach, describe, expect, it } from "vitest";
 import { askDonor, askMoreDonors, getDirectAskView, respondToAsk } from "./donor-ask.service";
 import { closeBloodRequest } from "./blood-request.service";

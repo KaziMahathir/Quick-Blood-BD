@@ -41,7 +41,7 @@ export default async function DashboardPage() {
               <span className="mx-auto mb-3 grid size-20 place-items-center rounded-full border-4 border-white bg-[#f4e7ea] shadow-sm">
                 <UserRound size={36} strokeWidth={1.4} className="text-[#A61B23]" aria-hidden="true" />
               </span>
-              <h2 className="text-xl font-bold tracking-tight wrap-anywhere">{session.fullName || donor.name}</h2>
+              <h2 className="text-xl font-bold tracking-tight wrap-anywhere">{donor.name}</h2>
               <p className="mt-1 inline-flex items-center justify-center gap-1 text-xs text-slate-600">
                 <MapPin size={14} aria-hidden />{[...new Set([donor.area, donor.district])].filter(Boolean).join(", ")}
               </p>

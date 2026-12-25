@@ -22,6 +22,9 @@ const globalForStore = globalThis as unknown as { __quickBloodStore?: Store };
  * import it — swap those for database queries and nothing else needs to change.
  */
 export function getStore(): Store {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Supabase is required in production. In-memory storage is disabled.");
+  }
   if (globalForStore.__quickBloodStore?.version === 2) {
     const store = globalForStore.__quickBloodStore;
     const demoRequest = store.requests.find((request) => request.id === "req-o4p9");

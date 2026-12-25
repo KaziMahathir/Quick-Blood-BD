@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { isSupabaseConfigured } from "@/server/db/supabase";
 
-const sessionCookie = "qb-donor-session";
+import { refreshCookie, sessionCookie, sessionCookies, type DonorSession } from "./session-cookies";
 const demoCookie = "qb-demo-donor-session";
 const demoSessionLifetime = 3600;
 const developmentState = globalThis as typeof globalThis & {
@@ -29,9 +29,9 @@ export async function setDemoDonorSession(donorId: string, fullName: string) {
 }
 
 export function donorAuth() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key || !(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)) return null;
+  const url = process.env.SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (!isSupabaseConfigured || !url || !key) return null;
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
@@ -62,6 +62,7 @@ export async function clearDonorSession() {
   if (demo) developmentState.demoDonorSessions?.delete(demo);
   jar.delete(demoCookie);
   jar.delete(sessionCookie);
+  jar.delete(refreshCookie);
   if (token) {
     try {
       await donorAuth()?.auth.admin.signOut(token, "local");
@@ -71,8 +72,7 @@ export async function clearDonorSession() {
   }
 }
 
-export async function setDonorSession(token: string, expiresIn: number) {
-  (await cookies()).set(sessionCookie, token, {
-    httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: expiresIn,
-  });
+export async function setDonorSession(session: DonorSession) {
+  const jar = await cookies();
+  for (const cookie of sessionCookies(session)) jar.set(cookie);
 }

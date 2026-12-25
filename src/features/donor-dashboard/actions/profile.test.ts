@@ -3,6 +3,7 @@ import { donorRepository } from "@/server/repositories/donor.repository";
 import { updateProfile } from "./profile.action";
 import { completeness } from "../profile";
 
+vi.mock("@/server/db/seed", () => import("@/server/db/seed.fixture"));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/server/auth/donor-auth", () => ({ getSignedInDonorId: async () => "donor-tanvir" }));
 
